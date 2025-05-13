@@ -1,0 +1,64 @@
+import React from 'react';
+import { Box, Typography, Link as MuiLink, IconButton } from '@mui/material';
+import { Link } from 'react-router-dom';
+import { FaFacebookF, FaTwitter, FaLinkedinIn, FaYoutube, FaInstagram } from 'react-icons/fa';
+import styles from './Footer.module.scss';
+
+const Footer = () => {
+  return (
+    <Box component="footer" className={styles.footer}>
+      <Box className={styles.container}>
+        <Box className={styles.column}>
+          <Typography variant="h6">Contact Us</Typography>
+          <Typography>Skill Techno</Typography>
+          <Typography>37C, Ground Floor, Vikas Plaza</Typography>
+          <Typography>Velachery Tambaram Main Road, Vijayanagar</Typography>
+          <Typography>Velachery, Chennai - 600042</Typography>
+          <Typography>Landmark: Opp. to Vijayanagar Bus Stand</Typography>
+          <Typography>Phone: 9940613437, 9840531349</Typography>
+          <Typography>
+            Email: <MuiLink href="mailto:support@skilltechno.com">support@skilltechno.com</MuiLink>
+          </Typography>
+        </Box>
+        <Box className={styles.column}>
+          <Typography variant="h6">Quick Links</Typography>
+          <ul className={styles.linkList}>
+            <li><Link to="/">Home</Link></li>
+            <li><Link to="/about-us">About Us</Link></li>
+            <li><Link to="/manpower-services">Manpower</Link></li>
+            <li><Link to="/training">Training</Link></li>
+            <li><Link to="/hot-jobs">Hot Jobs</Link></li>
+            <li><Link to="/blogs">Blog</Link></li>
+            <li><Link to="/contact-us">Contact</Link></li>
+            <li><Link to="/faq">FAQ</Link></li>
+          </ul>
+        </Box>
+        <Box className={styles.column}>
+          <Typography variant="h6">Follow Us</Typography>
+          <Box className={styles.socialIcons}>
+            <IconButton component="a" href="https://www.facebook.com/skilltechnohr/" target="_blank" rel="noopener noreferrer">
+              <FaFacebookF />
+            </IconButton>
+            <IconButton component="a" href="https://twitter.com/skilltechno" target="_blank" rel="noopener noreferrer">
+              <FaTwitter />
+            </IconButton>
+            <IconButton component="a" href="https://www.linkedin.com/company/skill-techno-chennai" target="_blank" rel="noopener noreferrer">
+              <FaLinkedinIn />
+            </IconButton>
+            <IconButton component="a" href="https://www.youtube.com/channel/UC123456789" target="_blank" rel="noopener noreferrer">
+              <FaYoutube />
+            </IconButton>
+            <IconButton component="a" href="https://www.instagram.com/skilltechno" target="_blank" rel="noopener noreferrer">
+              <FaInstagram />
+            </IconButton>
+          </Box>
+        </Box>
+      </Box>
+      <Box className={styles.bottomBar}>
+        <Typography variant="body2">&copy; {new Date().getFullYear()} Skill Techno. All rights reserved.</Typography>
+      </Box>
+    </Box>
+  );
+};
+
+export default Footer;

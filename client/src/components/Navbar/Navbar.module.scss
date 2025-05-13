@@ -1,0 +1,40 @@
+.navbar {
+    box-shadow: none;
+    background-color: #ffffff;
+  }
+  
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+  }
+  
+  .logoContainer {
+    display: flex;
+    align-items: center;
+  }
+  
+  .logo {
+    height: 50px;
+  }
+  
+  .navLinks {
+    display: flex;
+    gap: 1rem;
+
+    @media (max-width: 900px) {
+        display: none;
+      }
+  
+    a {
+      text-decoration: none;
+      color: #333333;
+      font-weight: 500;
+  
+      &:hover {
+        color: #6200ea;
+      }
+    }
+  }
+  
