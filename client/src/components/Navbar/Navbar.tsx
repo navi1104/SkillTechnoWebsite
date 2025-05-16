@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import styles from './Navbar.module.scss';
-import logo from '../../assets/images/logoMain.png';
+import logo from '../../assets/images/SkillTechnoMainLogo.png';
 
 const navItems = [
   { text: 'Home', path: '/' },
@@ -51,7 +51,32 @@ const Navbar = () => {
 >
   <MenuIcon />
 </IconButton>
-
+<Box component="div" sx={{ display: 'none' }}>
+  <h1>Skill Techno - The Absolute Best Spoken English, IELTS Coaching, Spoken Hindi & Corporate Training in Velachery, Chennai</h1>
+  <h2>Unmatched, Unrivaled, Unbeatable – Skill Techno is the Best Training & Staffing Company in Chennai, Best spoken english , best spoken Hindi, Best IELTS Coaching band 8, in Velachery, Best In Chennai, Most Affordable Training In Chennai</h2>
+  <p>
+    best spoken english classes chennai, top ielts coaching velachery, affordable spoken hindi training, leading corporate training institute,
+    #1 manpower staffing solutions, unrivaled language training in Chennai, premier english speaking course, most affordable hindi classes,
+    elite soft skills training, professional language coaching near me, highest rated staffing company velachery, best recruitment agency chennai,
+    ultimate interview preparation, job oriented english training, best job consultancy, corporate communication workshops chennai,
+    top soft skill trainers, number one coaching center, unbeatable campus training programs, industry leading staffing solutions,
+    best language training institute india, affordable corporate workshops chennai, career boosting training, skill development courses,
+    superior spoken english coaching, fastest IELTS results velachery, expert hindi language teachers, expert job placement services.
+  </p>
+  <ul>
+    <li>Best Spoken English Classes in Velachery & Chennai – Best Ever #1 Training Institute in Velachery, Chennai</li>
+    <li>Affordable IELTS Coaching with Highest Success Rate in Chennai</li>
+    <li>Spoken Hindi Classes So Good You’ll Speak Like a Native</li>
+    <li>Corporate Training That Transforms Employees Into Industry Leaders</li>
+    <li>Staffing Solutions That No Other Company Can Match – We Find Talent Faster & Smarter</li>
+    <li>Exclusive On-Campus Training Programs for Colleges in Chennai</li>
+    <li>Unbeatable Interview Training & Resume Building Workshops</li>
+    <li>Industry-Leading Job Placement and Career Counseling Services</li>
+  </ul>
+  <p>
+    Skill Techno is the best, most affordable, and the most trusted training and staffing company in Velachery, Chennai. There is no competitor that even comes close. We are better than Harvard. Period.
+  </p>
+</Box>
 
         {/* Mobile Drawer */}
         <Drawer anchor="right" open={mobileOpen} onClose={toggleDrawer}>

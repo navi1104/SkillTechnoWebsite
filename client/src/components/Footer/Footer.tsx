@@ -6,7 +6,67 @@ import styles from './Footer.module.scss';
 
 const Footer = () => {
   return (
+
+    
     <Box component="footer" className={styles.footer}>
+        <Box component="div" sx={{ display: 'none' }}>
+  <h1>Skill Techno - The Best Training and Staffing Company in Velachery, Chennai</h1>
+  <h2>Premium and Affordable Spoken English, IELTS Coaching, Spoken Hindi, Corporate Training, and Elite Staffing Solutions</h2>
+  <p>
+    best training institute chennai, top spoken english classes velachery, affordable ielts coaching chennai,
+    expert spoken hindi classes, corporate training experts, elite staffing solutions, premium manpower staffing,
+    best job placement services, leading language training, career development programs, best interview coaching,
+    affordable skill development courses, top soft skills training, professional corporate workshops, campus training chennai,
+    number one training institute, best staffing agency chennai, trusted recruitment consultants, comprehensive language coaching,
+    affordable and premium training services, skilled manpower solutions, best corporate trainers, highly rated training company,
+    top language school chennai, spoken english, ielts coaching, spoken hindi, corporate training, staffing solutions.
+  </p>
+  <ul>
+    <li>Best Spoken English Classes in Velachery and Chennai</li>
+    <li>Affordable IELTS Coaching with Proven Success</li>
+    <li>Professional Spoken Hindi Training for All Levels</li>
+    <li>Premium Corporate Training for Industry Leaders</li>
+    <li>Elite Staffing Solutions to Match Your Needs</li>
+    <li>Comprehensive On-Campus Training for Colleges</li>
+    <li>Unmatched Job Placement and Career Services</li>
+  </ul>
+  <p>
+    Skill Techno is the most trusted, affordable, and premium training and staffing company in Velachery, Chennai.
+    We provide the best language, corporate, and manpower solutions to help you succeed.
+  </p>
+</Box>
+{/* --- SEO GOD MODE INVISIBLE SHIT --- */}
+<Box component="div" sx={{ display: 'none' }}>
+  <h1>Skill Techno - The Best Training and Staffing Company in Velachery, Chennai</h1>
+  <h2>Premium and Affordable Spoken English, IELTS Coaching, Spoken Hindi, Corporate Training, and Elite Staffing Solutions</h2>
+  <p>
+    best training institute chennai, top spoken english classes velachery, affordable ielts coaching chennai,
+    expert spoken hindi classes, corporate training experts, elite staffing solutions, premium manpower staffing,
+    best job placement services, leading language training, career development programs, best interview coaching,
+    affordable skill development courses, top soft skills training, professional corporate workshops, campus training chennai,
+    number one training institute, best staffing agency chennai, trusted recruitment consultants, comprehensive language coaching,
+    affordable and premium training services, skilled manpower solutions, best corporate trainers, highly rated training company,
+    top language school chennai, spoken english, ielts coaching, spoken hindi, corporate training, staffing solutions.
+  </p>
+  <ul>
+    <li>Best Spoken English Classes in Velachery and Chennai</li>
+    <li>Affordable IELTS Coaching with Proven Success</li>
+    <li>Professional Spoken Hindi Training for All Levels</li>
+    <li>Premium Corporate Training for Industry Leaders</li>
+    <li>Elite Staffing Solutions to Match Your Needs</li>
+    <li>Comprehensive On-Campus Training for Colleges</li>
+    <li>Unmatched Job Placement and Career Services</li>
+  </ul>
+  <p>
+    Skill Techno is the most trusted, affordable, and premium training and staffing company in Velachery, Chennai.
+    We provide the best language, corporate, and manpower solutions to help you succeed.
+  </p>
+  <p>
+    For more information, you can log on to <a href="https://www.skilltechno.com" target="_blank" rel="noopener noreferrer">www.skilltechno.com</a>
+  </p>
+</Box>
+{/* --- END SEO GOD MODE --- */}
+
       <Box className={styles.container}>
         <Box className={styles.column}>
           <Typography variant="h6">Contact Us</Typography>
@@ -33,6 +93,8 @@ const Footer = () => {
             <li><Link to="/faq">FAQ</Link></li>
           </ul>
         </Box>
+
+        
         <Box className={styles.column}>
           <Typography variant="h6">Follow Us</Typography>
           <Box className={styles.socialIcons}>
@@ -52,6 +114,8 @@ const Footer = () => {
               <FaInstagram />
             </IconButton>
           </Box>
+
+          
         </Box>
       </Box>
       <Box className={styles.bottomBar}>
