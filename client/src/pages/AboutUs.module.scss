@@ -1,0 +1,114 @@
+.aboutUs {
+  font-family: 'Playfair Display', serif;
+  background-color: #faf9f6;
+  color: #222;
+  line-height: 1.7;
+  padding-bottom: 4rem;
+  animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero {
+  background-color: #f3f1ec;
+  padding: 5rem 2rem;
+  text-align: center;
+  animation: zoomFade 1.2s ease-in-out;
+
+  h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+
+  p {
+    max-width: 720px;
+    margin: 0 auto;
+    font-size: 1.25rem;
+    color: #555;
+  }
+}
+
+@keyframes zoomFade {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.leaderSection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  padding: 5rem 2rem;
+  flex-wrap: wrap;
+
+  .imageWrapper {
+    flex: 1 1 350px;
+    max-width: 420px;
+
+    img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    }
+  }
+
+  .text {
+    flex: 1 1 300px;
+    max-width: 600px;
+
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      color: #111;
+    }
+
+    p {
+      font-size: 1.125rem;
+      color: #444;
+    }
+  }
+}
+
+.mission {
+  padding: 5rem 2rem;
+  background-color: #fff;
+  text-align: center;
+
+  h2 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    font-size: 1.15rem;
+    color: #555;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .leaderSection {
+    flex-direction: column;
+    text-align: center;
+    padding: 3rem 1.5rem;
+  }
+
+  .mission {
+    padding: 3rem 1.5rem;
+  }
+}

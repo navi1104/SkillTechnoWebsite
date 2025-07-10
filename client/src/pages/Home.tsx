@@ -3,6 +3,7 @@ import styles from './Home.module.scss';
 import { Link } from 'react-router-dom';
 import { useRef, useEffect,useState
 
+
  } from 'react';
 
 const Home = () => {
@@ -36,6 +37,26 @@ useEffect(() => {
   }, 2000);
   return () => clearInterval(interval);
 }, []);
+
+useEffect(() => {
+  const animateCount = (id: string, target: number) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    let start = 0;
+    const duration = 2000;
+    const stepTime = Math.abs(Math.floor(duration / target));
+    const timer = setInterval(() => {
+      start += 1;
+      el.textContent = start.toString();
+      if (start >= target) clearInterval(timer);
+    }, stepTime);
+  };
+
+  animateCount('staffed', 1500);
+  animateCount('candidates', 4000);
+  animateCount('students', 12000);
+}, []);
+
 
 useEffect(() => {
   const observer = new IntersectionObserver(
@@ -93,12 +114,14 @@ useEffect(() => {
     <div className={styles.home}>
 {/* Hero Section */}
 <section className={styles.hero}>
+
   <div className={styles.heroContent}>
     <h1>Empowering Skills, Elevating Careers</h1>
     <p>India’s premium training and staffing partner, trusted by students and companies alike.</p>
     <Link to="/contact-us" className={styles.ctaBtn}>Get in Touch</Link>
   </div>
 </section>
+
 
 
 
@@ -135,6 +158,24 @@ useEffect(() => {
           ))}
         </div>
       </section>
+{/* Stats Section */}
+<section className={styles.statsSection}>
+  <h2 className={styles.statsHeading}>Our Impact in Numbers</h2>
+  <div className={styles.statsWrapper}>
+    <div className={styles.statBox}>
+      <h3><span id="staffed">0</span>+</h3>
+      <p>Corporate Professionals Placed</p>
+    </div>
+    <div className={styles.statBox}>
+      <h3><span id="candidates">0</span>+</h3>
+      <p>Job Seekers Empowered</p>
+    </div>
+    <div className={styles.statBox}>
+      <h3><span id="students">0</span>+</h3>
+      <p>Students Upskilled</p>
+    </div>
+  </div>
+</section>
 
 
       {/* Testimonials */}

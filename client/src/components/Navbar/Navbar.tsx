@@ -25,7 +25,20 @@ const Navbar = () => {
   };
 
   return (
-    <AppBar position="static" color="default" className={styles.navbar}>
+    <AppBar
+  position="sticky"
+  elevation={0}
+  sx={{
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    backdropFilter: 'blur(12px)',
+    WebkitBackdropFilter: 'blur(12px)',
+    borderBottom: '1px solid rgba(255, 255, 255, 0.2)',
+    boxShadow: '0 8px 32px 0 rgba(31, 38, 135, 0.1)',
+    color: '#111',
+    zIndex: 1300,
+  }}
+>
+
       <Toolbar className={styles.toolbar}>
         <Box className={styles.logoContainer}>
           <img src={logo} alt="Skill Techno Logo" className={styles.logo} />
