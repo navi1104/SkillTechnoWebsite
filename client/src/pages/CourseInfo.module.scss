@@ -1,0 +1,165 @@
+.contactContainer {
+padding: 5rem 2rem;
+font-family: 'Playfair Display', serif;
+background: linear-gradient(to bottom right, #fdfcf9, #f6f3ed);
+color: #2c2c2c;
+text-align: center;
+
+h1 {
+font-size: 3rem;
+margin-bottom: 0.5rem;
+color: #2d261b;
+letter-spacing: 0.5px;
+}
+
+.subtitle {
+font-size: 1.3rem;
+margin-bottom: 3rem;
+color: #6f5e44;
+font-weight: 500;
+}
+
+.contactContent {
+display: flex;
+justify-content: center;
+gap: 3rem;
+flex-wrap: wrap;
+max-width: 1200px;
+margin: 0 auto;
+align-items: flex-start;
+}
+
+.contactForm {
+flex: 1;
+min-width: 300px;
+max-width: 520px;
+background: #fffefc;
+padding: 2.5rem;
+border-radius: 16px;
+box-shadow: 0 18px 42px rgba(0, 0, 0, 0.08);
+display: flex;
+flex-direction: column;
+gap: 1.5rem;
+transition: box-shadow 0.3s ease;
+
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+
+  label {
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+    color: #4d4030;
+    font-size: 1rem;
+  }
+
+  input,
+  textarea {
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #d7cdbc;
+    font-size: 1rem;
+    font-family: inherit;
+    background-color: #fbfaf8;
+    color: #2c2c2c;
+    transition: border 0.2s, box-shadow 0.2s;
+
+    &:focus {
+      outline: none;
+      border-color: #b4975a;
+      box-shadow: 0 0 0 4px rgba(180, 151, 90, 0.15);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+  }
+}
+
+button {
+  align-self: flex-start;
+  padding: 0.8rem 1.6rem;
+  background-color: #b4975a;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: #a0824a;
+    box-shadow: 0 6px 20px rgba(180, 151, 90, 0.3);
+  }
+}
+}
+
+.contactInfo {
+flex: 1;
+min-width: 280px;
+max-width: 520px;
+background: #fffefc;
+border-radius: 16px;
+padding: 2.5rem;
+box-shadow: 0 18px 42px rgba(0, 0, 0, 0.08);
+text-align: left;
+transition: box-shadow 0.3s ease;
+
+
+h3 {
+  font-size: 1.9rem;
+  margin-bottom: 1.2rem;
+  color: #2d261b;
+}
+
+p {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  color: #5d5242;
+  line-height: 1.6;
+}
+
+.mapWrapper {
+  margin-top: 2rem;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+}
+
+// Responsive design
+@media (max-width: 768px) {
+h1 {
+font-size: 2.3rem;
+}
+
+
+.subtitle {
+  font-size: 1.1rem;
+}
+
+.contactContent {
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.contactForm,
+.contactInfo {
+  padding: 2rem;
+}
+}
+
+@media (max-width: 480px) {
+h1 {
+font-size: 1.9rem;
+}
+
+
+.subtitle {
+  font-size: 1rem;
+}
+}
+}

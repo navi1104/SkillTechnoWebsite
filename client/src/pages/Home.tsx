@@ -1,12 +1,79 @@
 import React from 'react';
 import styles from './Home.module.scss';
+
+
 import { Link } from 'react-router-dom';
+import Slider from 'react-slick';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
+
 import { useRef, useEffect,useState
 
 
  } from 'react';
 
+ 
+
 const Home = () => {
+
+  // Inside Home.tsx (simplified extract for scroll reveal logic)
+
+const sectionRefs = {
+  hero: useRef<HTMLDivElement>(null),
+  services: useRef<HTMLDivElement>(null),
+  stats: useRef<HTMLDivElement>(null),
+  testimonials: useRef<HTMLDivElement>(null),
+  cta: useRef<HTMLDivElement>(null),
+};
+
+const CustomPrevArrow = (props: any) => {
+  const { className, style, onClick } = props;
+  return (
+    <div
+      className={className}
+      style={{ ...style, display: "block", left: "-30px", zIndex: 2 }}
+      onClick={onClick}
+    />
+  );
+};
+
+const CustomNextArrow = (props: any) => {
+  const { className, style, onClick } = props;
+  return (
+    <div
+      className={className}
+      style={{ ...style, display: "block", right: "-30px", zIndex: 2 }}
+      onClick={onClick}
+    />
+  );
+};
+
+const [visibleSections, setVisibleSections] = useState<string[]>([]);
+
+useEffect(() => {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const sectionName = entry.target.getAttribute("data-section");
+        if (entry.isIntersecting && sectionName && !visibleSections.includes(sectionName)) {
+          setVisibleSections((prev) => [...prev, sectionName]);
+        }
+      });
+    },
+    { threshold: 0.2 }
+  );
+
+  Object.entries(sectionRefs).forEach(([key, ref]) => {
+    if (ref.current) observer.observe(ref.current);
+  });
+
+  return () => {
+    Object.values(sectionRefs).forEach((ref) => {
+      if (ref.current) observer.unobserve(ref.current);
+    });
+  };
+}, [visibleSections]);
+
 
   const testimonials = [
   {
@@ -27,16 +94,16 @@ const Home = () => {
   },
 ];
 
-const [currentIndex, setCurrentIndex] = useState(0);
+// const [currentIndex, setCurrentIndex] = useState(0);
 const testimonialRef = useRef(null);
-const [isVisible, setIsVisible] = useState(false);
+// const [isVisible, setIsVisible] = useState(false);
 
-useEffect(() => {
-  const interval = setInterval(() => {
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % testimonials.length);
-  }, 2000);
-  return () => clearInterval(interval);
-}, []);
+// useEffect(() => {
+//   const interval = setInterval(() => {
+//     setCurrentIndex((prevIndex) => (prevIndex + 1) % testimonials.length);
+//   }, 2000);
+//   return () => clearInterval(interval);
+// }, []);
 
 useEffect(() => {
   const animateCount = (id: string, target: number) => {
@@ -58,28 +125,28 @@ useEffect(() => {
 }, []);
 
 
-useEffect(() => {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      });
-    },
-    { threshold: 0.2 }
-  );
+// useEffect(() => {
+//   const observer = new IntersectionObserver(
+//     (entries) => {
+//       entries.forEach((entry) => {
+//         if (entry.isIntersecting) {
+//           setIsVisible(true);
+//         }
+//       });
+//     },
+//     { threshold: 0.2 }
+//   );
 
-  if (testimonialRef.current) {
-    observer.observe(testimonialRef.current);
-  }
+//   if (testimonialRef.current) {
+//     observer.observe(testimonialRef.current);
+//   }
 
-  return () => {
-    if (testimonialRef.current) {
-      observer.unobserve(testimonialRef.current);
-    }
-  };
-}, []);
+//   return () => {
+//     if (testimonialRef.current) {
+//       observer.unobserve(testimonialRef.current);
+//     }
+//   };
+// }, []);
 
 
    const cardsRef = useRef<(HTMLAnchorElement | null)[]>([]);
@@ -164,30 +231,46 @@ useEffect(() => {
   <div className={styles.statsWrapper}>
     <div className={styles.statBox}>
       <h3><span id="staffed">0</span>+</h3>
-      <p>Corporate Professionals Placed</p>
+      <p>Professionals Placed in Companies</p>
     </div>
     <div className={styles.statBox}>
       <h3><span id="candidates">0</span>+</h3>
-      <p>Job Seekers Empowered</p>
+      <p>People Landed Their Dream Jobs</p>
     </div>
     <div className={styles.statBox}>
       <h3><span id="students">0</span>+</h3>
-      <p>Students Upskilled</p>
+      <p>Students Transformed Their Skills</p>
     </div>
   </div>
 </section>
+
 
 
       {/* Testimonials */}
-      <section className={styles.testimonials} ref={testimonialRef}>
+{/* Testimonials */}
+{/* <section className={styles.testimonials} ref={testimonialRef}>
   <h2>What People Say</h2>
-  <div className={`${styles.testimonialList} ${isVisible ? styles.visible : ''}`}>
-    <div className={styles.testimonial}>
-      <p>"{testimonials[currentIndex].quote}"</p>
-      <span>{testimonials[currentIndex].author}</span>
-    </div>
-  </div>
-</section>
+  <Slider
+    dots={true}
+    infinite={true}
+    speed={500}
+    slidesToShow={1}
+    slidesToScroll={1}
+    autoplay={true}
+    autoplaySpeed={1500}
+    arrows={true}
+  >
+    {testimonials.map((item, idx) => (
+      <div key={idx} className={styles.testimonialCard}>
+        <p>"{item.quote}"</p>
+        <span>{item.author}</span>
+      </div>
+    ))}
+  </Slider>
+
+</section> */}
+
+<section className={styles.testimonials} ref={testimonialRef}> <h2>What People Say</h2> <Slider dots={true} infinite={true} speed={500} slidesToShow={1} slidesToScroll={1} autoplay={true} autoplaySpeed={1500} arrows={true} > {testimonials.map((item, idx) => ( <div key={idx} className={styles.testimonialCard}> <p>"{item.quote}"</p> <span>{item.author}</span> </div> ))} </Slider> <a href="https://www.google.com/search?sca_esv=e2ca6d1e93f2384c&sxsrf=AE3TifPCm8MB7j0qXS1XtB0C1OkVvmEIHg:1752380860362&si=AMgyJEtREmoPL4P1I5IDCfuA8gybfVI2d5Uj7QMwYCZHKDZ-E03DeDtnCRqobvBRu-YB4nEarVxBISSUT6hfhkO8U3LLxJ8IuICAmCGe3Xa9MPvYCJ3V_UfBQmcqhWKY-8CYZ3RfMC3b&q=SKILL+TECHNO+Reviews&sa=X&ved=2ahUKEwjHrMW1_7iOAxXNamwGHf3sL1gQ0bkNegQIIxAE&biw=1536&bih=735&dpr=1.25" target="_blank" rel="noopener noreferrer" className={styles.viewMoreBtn} > View More Reviews on Google </a> </section>
 
 
       {/* Call to Action */}
@@ -201,3 +284,6 @@ useEffect(() => {
 };
 
 export default Home;
+
+
+

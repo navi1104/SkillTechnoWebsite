@@ -1,0 +1,145 @@
+.page {
+font-family: 'Playfair Display', serif;
+background: #f9f8f5;
+color: #2d2d2d;
+overflow-x: hidden;
+}
+
+.hero {
+background: url('../assets/images/handshakejpg.jpg') center/cover fixed no-repeat;
+height: 85vh;
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+
+.heroContent {
+background-color: rgba(255, 255, 255, 0.4);
+padding: 3rem 2rem;
+border-radius: 14px;
+max-width: 800px;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+backdrop-filter: blur(6px);
+
+
+h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: #3a2e1d;
+}
+
+p {
+  font-size: 1.25rem;
+  color: #ffffff;
+}
+}
+}
+
+.intro {
+text-align: center;
+padding: 4rem 2rem;
+max-width: 800px;
+margin: 0 auto;
+
+h2 {
+font-size: 2.4rem;
+margin-bottom: 1rem;
+color: #3a2e1d;
+}
+
+p {
+font-size: 1.15rem;
+color: #5c5240;
+line-height: 1.75;
+}
+}
+
+.servicesGrid {
+display: flex;
+justify-content: center;
+gap: 3rem;
+flex-wrap: wrap;
+padding: 4rem 2rem;
+
+.card {
+background: #ffffff;
+border-radius: 16px;
+box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+max-width: 320px;
+text-align: center;
+padding: 2rem 1.5rem;
+transition: all 0.4s ease;
+
+
+&:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+}
+
+.iconBox {
+  font-size: 3rem;
+  color: #b4975a;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: #3a2e1d;
+}
+
+p {
+  color: #5c5240;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+}
+}
+
+.closing {
+text-align: center;
+padding: 4rem 2rem;
+
+h2 {
+font-size: 2.2rem;
+color: #3a2e1d;
+}
+
+p {
+margin: 1rem auto 2rem;
+max-width: 600px;
+font-size: 1.1rem;
+color: #5c5240;
+}
+
+button {
+padding: 0.75rem 1.5rem;
+font-size: 1rem;
+font-weight: 600;
+background-color: #b4975a;
+color: #fff;
+border: none;
+border-radius: 6px;
+cursor: pointer;
+transition: all 0.3s ease;
+
+
+&:hover {
+  background-color: #9c8450;
+}
+}
+}
+
+@media (max-width: 768px) {
+.heroContent h1 {
+font-size: 2.4rem;
+}
+
+.servicesGrid {
+gap: 2rem;
+}
+
+.card {
+max-width: 100%;
+}
+}

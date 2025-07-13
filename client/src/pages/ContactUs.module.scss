@@ -1,0 +1,133 @@
+.contactContainer {
+ padding-top: 1rem;
+padding-bottom: 4rem;
+padding-left: 2rem;
+padding-right: 2rem;
+
+
+  font-family: 'Playfair Display', serif;
+  background-color: #ebebeb;
+  color: #2c2c2c;
+  text-align: center;
+
+  h1 {
+    font-size: 3rem;
+    margin-bottom: 0.3rem;
+    color: #3a2e1d;
+    letter-spacing: 1px;
+  }
+
+  .subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 3rem;
+    color: #7b6b52;
+    font-style: italic;
+  }
+}
+
+.contactContent {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: flex-start;
+}
+
+.contactForm {
+  flex: 1;
+  min-width: 320px;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background-color: #ffffff;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+
+  .formGroup {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+
+    label {
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #5a4d3b;
+      font-size: 0.95rem;
+    }
+
+    input,
+    textarea {
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      border: 1px solid #d6d0c4;
+      font-size: 1rem;
+      background-color: #fffefc;
+      font-family: 'Lora', serif;
+
+      &:focus {
+        outline: none;
+        border-color: #b4975a;
+        box-shadow: 0 0 0 3px rgba(180, 151, 90, 0.15);
+      }
+    }
+  }
+
+  button {
+    align-self: flex-start;
+    padding: 0.8rem 1.6rem;
+    background-color: #b4975a;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: #a18349;
+    }
+  }
+}
+
+.contactInfo {
+  flex: 1;
+  min-width: 280px;
+  max-width: 420px;
+  text-align: left;
+
+  h3 {
+    font-size: 1.7rem;
+    margin-bottom: 1.2rem;
+    color: #3a2e1d;
+  }
+
+  p {
+    font-size: 1rem;
+    color: #5c5240;
+    margin-bottom: 0.7rem;
+  }
+
+  .mapWrapper {
+    margin-top: 1.5rem;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  }
+}
+
+// Responsive tweaks
+@media (max-width: 768px) {
+  .contactContent {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contactForm, .contactInfo {
+    width: 100%;
+  }
+}

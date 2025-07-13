@@ -3,16 +3,17 @@
     color: #111;
   }
 
-  .statsSection {
+.statsSection {
   background-color: #f8f7f3;
   padding: 4rem 2rem;
   text-align: center;
   font-family: 'Playfair Display', serif;
 
   .statsHeading {
-    font-size: 2.4rem;
-    margin-bottom: 2rem;
+    font-size: 2.6rem;
+    margin-bottom: 3rem;
     color: #111;
+    font-weight: 600;
   }
 
   .statsWrapper {
@@ -24,27 +25,31 @@
 
   .statBox {
     background: #fff;
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-    min-width: 220px;
+    padding: 2.5rem;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    min-width: 240px;
+    max-width: 320px;
     flex: 1;
-    max-width: 280px;
     transition: transform 0.3s ease;
+    border: 1px solid #e6e4e0;
 
     h3 {
-      font-size: 2.2rem;
-      color: #d4af37;
-      margin-bottom: 0.5rem;
+      font-size: 2.6rem;
+      color: #b4975a;
+      margin-bottom: 1rem;
+      font-weight: 700;
     }
 
     p {
-      font-size: 1rem;
-      color: #555;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #2e2e2e;
+      line-height: 1.5;
     }
 
     &:hover {
-      transform: translateY(-5px);
+      transform: translateY(-8px);
     }
   }
 }
@@ -56,31 +61,68 @@
   }
 
   .statBox {
-    width: 90%;
+    width: 100%;
+    max-width: 90%;
   }
 }
 
+
   
   /* Hero Section */
- .hero {
-  min-height: 70vh;      // pull it up from the sky a bit
+.hero {
+  position: relative;
+  min-height: 70vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f5f5f3;
   padding: 0 1.5rem;
+  background: linear-gradient(135deg, #fdfcfb 0%, #e2ded9 50%, #f5f3ef 100%);
+  overflow: hidden;
+
+  // Shimmer grid animation
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(
+      120deg,
+      rgba(255, 255, 255, 0.05) 25%,
+      transparent 25%,
+      transparent 50%,
+      rgba(255, 255, 255, 0.05) 50%,
+      rgba(255, 255, 255, 0.05) 75%,
+      transparent 75%,
+      transparent
+    );
+    background-size: 60px 60px;
+    animation: moveBG 20s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes moveBG {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: 120px 60px;
+    }
+  }
 
   .heroContent {
+    position: relative;
+    z-index: 1;
     max-width: 700px;
     text-align: center;
     color: #1b1b1b;
     font-family: 'Georgia', serif;
+    padding: 2rem;
 
     h1 {
       font-size: 3rem;
       font-weight: 600;
       letter-spacing: 0.04em;
-      margin-bottom: 1rem;    // less breathing, more punch
+      margin-bottom: 1rem;
       color: #222222;
     }
 
@@ -89,7 +131,7 @@
       font-weight: 400;
       margin-bottom: 2.5rem;
       color: #555555;
-      line-height: 1.5;
+      line-height: 1.6;
       max-width: 500px;
       margin-left: auto;
       margin-right: auto;
@@ -114,14 +156,17 @@
   }
 }
 
+
 @media (max-width: 1024px) {
   .hero .heroContent {
     h1 {
       font-size: 2.4rem;
     }
+
     p {
       font-size: 1.05rem;
     }
+
     .ctaBtn {
       padding: 0.8rem 2.25rem;
       font-size: 1rem;
@@ -129,20 +174,40 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   .hero .heroContent {
     h1 {
-      font-size: 1.8rem;
+      font-size: 2rem;
     }
+
     p {
       font-size: 0.95rem;
     }
+
     .ctaBtn {
-      padding: 0.7rem 2rem;
-      font-size: 0.9rem;
+      padding: 0.75rem 2rem;
+      font-size: 0.95rem;
     }
   }
 }
+
+@media (max-width: 400px) {
+  .hero .heroContent {
+    h1 {
+      font-size: 1.6rem;
+    }
+
+    p {
+      font-size: 0.9rem;
+    }
+
+    .ctaBtn {
+      padding: 0.6rem 1.75rem;
+      font-size: 0.85rem;
+    }
+  }
+}
+
 
 
   
@@ -247,74 +312,114 @@
 
   
   /* Testimonials */
- .testimonials {
+.testimonials {
+
+  
   padding: 4rem 2rem;
-  background-color: #fafafa;
+  background-color: #f9f7f4;
   text-align: center;
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  font-family: 'Playfair Display', serif;
+
+  .viewMoreBtn {
+display: inline-block;
+margin-top: 2.5rem;
+padding: 0.75rem 1.5rem;
+font-size: 1rem;
+font-weight: 600;
+color: #fff;
+background-color: #b4975a;
+border: none;
+border-radius: 6px;
+text-decoration: none;
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+transition: all 0.3s ease-in-out;
+
+&:hover {
+background-color: #9a8147;
+transform: translateY(-2px);
+}
+
+@media (max-width: 480px) {
+font-size: 0.95rem;
+padding: 0.6rem 1.2rem;
+}
+}
 
   h2 {
-    font-size: 2.2rem;
+    font-size: 2.5rem;
     margin-bottom: 2rem;
-    font-weight: 600;
     color: #111;
-    font-family: 'Playfair Display', serif;
+
+    @media (max-width: 768px) {
+      font-size: 2rem;
+    }
+
+    @media (max-width: 480px) {
+      font-size: 1.6rem;
+    }
   }
 
-  .testimonialList {
+  .testimonialCard {
+    background: #fff;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
     max-width: 700px;
     margin: 0 auto;
-    min-height: 120px;
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 1s ease, transform 1s ease;
+    transition: all 0.3s ease;
+    min-height: 200px;
 
-    &.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .testimonial {
-      font-size: 1.2rem;
+    p {
+      font-size: 1.25rem;
       color: #333;
-      font-style: italic;
-      line-height: 1.6;
-      padding: 1.5rem 2rem;
-      border-left: 4px solid #dba400;
-      background: #fff;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-      border-radius: 8px;
-      transition: all 0.3s ease-in-out;
+      margin-bottom: 1rem;
 
-      span {
-        display: block;
-        margin-top: 1rem;
-        font-weight: 600;
-        color: #000;
-        font-style: normal;
+      @media (max-width: 768px) {
+        font-size: 1.1rem;
+      }
+
+      @media (max-width: 480px) {
         font-size: 1rem;
       }
     }
-  }
-}
 
-/* Responsiveness */
-@media (max-width: 768px) {
-  .testimonials {
-    padding: 3rem 1rem;
+    span {
+      font-weight: 600;
+      color: #555;
+      font-size: 1rem;
 
-    h2 {
-      font-size: 1.8rem;
-    }
-
-    .testimonialList {
-      .testimonial {
-        font-size: 1rem;
-        padding: 1.2rem 1rem;
+      @media (max-width: 480px) {
+        font-size: 0.95rem;
       }
     }
+
+    &:hover {
+      transform: translateY(-5px);
+    }
+  }
+
+  // Slick arrows
+  .slick-prev:before,
+  .slick-next:before {
+    color: #b4975a;
+    font-size: 24px;
+  }
+
+  // Slick dots
+  .slick-dots li button:before {
+    color: #b4975a;
+    font-size: 12px;
+
+    @media (max-width: 480px) {
+      font-size: 10px;
+    }
+  }
+
+  .slick-dots {
+    bottom: -30px;
   }
 }
+
 
   
   /* CTA Section */
