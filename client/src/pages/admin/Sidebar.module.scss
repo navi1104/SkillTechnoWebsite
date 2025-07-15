@@ -1,0 +1,27 @@
+.sidebar {
+  width: 240px;
+  background-color: #ffffff;
+  border-right: 1px solid #eee;
+  padding: 2rem 1rem;
+  font-family: 'Playfair Display', serif;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar h2 {
+  margin-bottom: 2rem;
+  color: #3a2e1d;
+  font-size: 1.5rem;
+}
+
+.sidebar nav a {
+  display: block;
+  margin-bottom: 1rem;
+  text-decoration: none;
+  color: #5c5240;
+  font-weight: 500;
+}
+
+.sidebar nav a:hover,
+.sidebar nav .active {
+  color: #b4975a;
+}

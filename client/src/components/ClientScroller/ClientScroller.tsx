@@ -13,7 +13,15 @@ const clientLogos = [
   { name: "Puma", logo: "https://cdn.worldvectorlogo.com/logos/puma.svg" },
   { name: "Sony", logo: "https://cdn.worldvectorlogo.com/logos/sony.svg" },
   { name: "WWF", logo: "https://cdn.worldvectorlogo.com/logos/wwf-logo.svg" },
+  { name: "Apple", logo: "https://cdn.worldvectorlogo.com/logos/apple-11.svg" },
+  { name: "Nike", logo: "https://cdn.worldvectorlogo.com/logos/nike.svg" },
+  { name: "Adidas", logo: "https://cdn.worldvectorlogo.com/logos/adidas.svg" },
+  { name: "Puma", logo: "https://cdn.worldvectorlogo.com/logos/puma.svg" },
+  { name: "Sony", logo: "https://cdn.worldvectorlogo.com/logos/sony.svg" },
+
 ];
+
+
 
 const ClientScroller = () => {
   return (

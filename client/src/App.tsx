@@ -18,6 +18,10 @@ import FAQ from './pages/FAQ';
 import './App.scss';
 import CourseInfo from './pages/CourseInfo';
 import WhatsAppBubble from './components/WhatsAppBubble/WhatsAppBubble';
+import { AuthProvider } from './context/AuthContext';
+import AdminLogin from './pages/AdminLogin';
+import ProtectedRoute from './routes/ProtectedRoute';
+import AdminDashboard from './pages/admin/AdminDashboard';
 
 const App = () => {
   return (
@@ -25,6 +29,7 @@ const App = () => {
 
 <>
       <Navbar />
+      <AuthProvider >
       <WhatsAppBubble/>
       <Routes>
         <Route path="/" element={<Home />} />
@@ -36,7 +41,10 @@ const App = () => {
         <Route path="/course-info/:id" element={<CourseInfo />} />
         <Route path="/contact-us" element={<ContactUs />} />
         <Route path="/faq" element={<FAQ />} />
+        <Route path="/admin-login" element={<AdminLogin />} />
+        <Route path="/admin/*" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
       </Routes>
+      </AuthProvider>
       <Footer />
     </>
     </div>
