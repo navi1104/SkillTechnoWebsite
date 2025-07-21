@@ -33,27 +33,7 @@ const sectionRefs = {
 };
 
 
-const CustomPrevArrow = (props: any) => {
-  const { className, style, onClick } = props;
-  return (
-    <div
-      className={className}
-      style={{ ...style, display: "block", left: "-30px", zIndex: 2 }}
-      onClick={onClick}
-    />
-  );
-};
 
-const CustomNextArrow = (props: any) => {
-  const { className, style, onClick } = props;
-  return (
-    <div
-      className={className}
-      style={{ ...style, display: "block", right: "-30px", zIndex: 2 }}
-      onClick={onClick}
-    />
-  );
-};
 
 const [visibleSections, setVisibleSections] = useState<string[]>([]);
 
@@ -102,7 +82,7 @@ useEffect(() => {
 ];
 
 // const [currentIndex, setCurrentIndex] = useState(0);
-const testimonialRef = useRef(null);
+// const testimonialRef = useRef(null);
 // const [isVisible, setIsVisible] = useState(false);
 
 // useEffect(() => {
