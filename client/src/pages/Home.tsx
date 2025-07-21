@@ -18,13 +18,20 @@ const Home = () => {
 
   // Inside Home.tsx (simplified extract for scroll reveal logic)
 
+const heroRef = useRef<HTMLDivElement>(null);
+const servicesRef = useRef<HTMLDivElement>(null);
+const statsRef = useRef<HTMLDivElement>(null);
+const testimonialsRef = useRef<HTMLDivElement>(null);
+const ctaRef = useRef<HTMLDivElement>(null);
+
 const sectionRefs = {
-  hero: useRef<HTMLDivElement>(null),
-  services: useRef<HTMLDivElement>(null),
-  stats: useRef<HTMLDivElement>(null),
-  testimonials: useRef<HTMLDivElement>(null),
-  cta: useRef<HTMLDivElement>(null),
+  hero: heroRef,
+  services: servicesRef,
+  stats: statsRef,
+  testimonials: testimonialsRef,
+  cta: ctaRef,
 };
+
 
 const CustomPrevArrow = (props: any) => {
   const { className, style, onClick } = props;
@@ -193,7 +200,12 @@ useEffect(() => {
 
 
  {/* Services Section */}
-      <section className={styles.services}>
+     <section
+  className={`${styles.services} ${visibleSections.includes('services') ? styles.visible : ''}`}
+  data-section="services"
+  ref={servicesRef}
+>
+
         <h2>Our Signature Offerings</h2>
         <div className={styles.cards}>
           {[
@@ -226,7 +238,12 @@ useEffect(() => {
         </div>
       </section>
 {/* Stats Section */}
-<section className={styles.statsSection}>
+<section
+  className={`${styles.statsSection} ${visibleSections.includes('stats') ? styles.visible : ''}`}
+  data-section="stats"
+  ref={sectionRefs.stats}
+>
+
   <h2 className={styles.statsHeading}>Our Impact in Numbers</h2>
   <div className={styles.statsWrapper}>
     <div className={styles.statBox}>
@@ -270,11 +287,21 @@ useEffect(() => {
 
 </section> */}
 
-<section className={styles.testimonials} ref={testimonialRef}> <h2>What People Say</h2> <Slider dots={true} infinite={true} speed={500} slidesToShow={1} slidesToScroll={1} autoplay={true} autoplaySpeed={1500} arrows={true} > {testimonials.map((item, idx) => ( <div key={idx} className={styles.testimonialCard}> <p>"{item.quote}"</p> <span>{item.author}</span> </div> ))} </Slider> <a href="https://www.google.com/search?sca_esv=e2ca6d1e93f2384c&sxsrf=AE3TifPCm8MB7j0qXS1XtB0C1OkVvmEIHg:1752380860362&si=AMgyJEtREmoPL4P1I5IDCfuA8gybfVI2d5Uj7QMwYCZHKDZ-E03DeDtnCRqobvBRu-YB4nEarVxBISSUT6hfhkO8U3LLxJ8IuICAmCGe3Xa9MPvYCJ3V_UfBQmcqhWKY-8CYZ3RfMC3b&q=SKILL+TECHNO+Reviews&sa=X&ved=2ahUKEwjHrMW1_7iOAxXNamwGHf3sL1gQ0bkNegQIIxAE&biw=1536&bih=735&dpr=1.25" target="_blank" rel="noopener noreferrer" className={styles.viewMoreBtn} > View More Reviews on Google </a> </section>
+<section
+  className={`${styles.testimonials} ${visibleSections.includes('testimonials') ? styles.visible : ''}`}
+  data-section="testimonials"
+  ref={sectionRefs.testimonials}
+>
+ <h2>What People Say</h2> <Slider dots={true} infinite={true} speed={500} slidesToShow={1} slidesToScroll={1} autoplay={true} autoplaySpeed={1500} arrows={true} > {testimonials.map((item, idx) => ( <div key={idx} className={styles.testimonialCard}> <p>"{item.quote}"</p> <span>{item.author}</span> </div> ))} </Slider> <a href="https://www.google.com/search?sca_esv=e2ca6d1e93f2384c&sxsrf=AE3TifPCm8MB7j0qXS1XtB0C1OkVvmEIHg:1752380860362&si=AMgyJEtREmoPL4P1I5IDCfuA8gybfVI2d5Uj7QMwYCZHKDZ-E03DeDtnCRqobvBRu-YB4nEarVxBISSUT6hfhkO8U3LLxJ8IuICAmCGe3Xa9MPvYCJ3V_UfBQmcqhWKY-8CYZ3RfMC3b&q=SKILL+TECHNO+Reviews&sa=X&ved=2ahUKEwjHrMW1_7iOAxXNamwGHf3sL1gQ0bkNegQIIxAE&biw=1536&bih=735&dpr=1.25" target="_blank" rel="noopener noreferrer" className={styles.viewMoreBtn} > View More Reviews on Google </a> </section>
 
 
       {/* Call to Action */}
-      <section className={styles.ctaSection}>
+     <section
+  className={`${styles.ctaSection} ${visibleSections.includes('cta') ? styles.visible : ''}`}
+  data-section="cta"
+  ref={sectionRefs.cta}
+>
+
         <h2>Ready to Level Up?</h2>
         <p>Join 10,000+ learners and companies who trust Skill Techno to build their future.</p>
         <Link to="/contact-us" className={styles.ctaBtn}>Contact Us</Link>

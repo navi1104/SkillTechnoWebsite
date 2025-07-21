@@ -1,5 +1,5 @@
 .home {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Playfair', sans-serif;
     color: #111;
   }
 
@@ -76,7 +76,7 @@
   align-items: center;
   justify-content: center;
   padding: 0 1.5rem;
-  background: url('../assets/images/hero_banner.png') no-repeat center center / cover;
+  background: url('../assets/images/hero_banner_2.png') no-repeat center center / cover;
   overflow: hidden;
 
   // Shimmer grid animation
@@ -118,6 +118,11 @@
     font-family: 'Georgia', serif;
     padding: 2rem;
 
+    animation: fadeHeroUp 0.8s ease-out forwards;
+  opacity: 0;
+  transform: translateY(30px);
+  animation-delay: 0.2s;
+
     h1 {
       font-size: 3rem;
       font-weight: 600;
@@ -138,6 +143,10 @@
     }
 
     .ctaBtn {
+      opacity: 0;
+    animation: fadeHeroUp 0.6s ease-out forwards;
+    animation-delay: 1s;
+    transform: translateY(30px);
       padding: 0.9rem 2.75rem;
       font-size: 1.05rem;
       font-weight: 600;
@@ -424,6 +433,7 @@ padding: 0.6rem 1.2rem;
   
   /* CTA Section */
   .ctaSection {
+    font-family: 'Playfair';
     padding: 4rem 2rem;
     background: #111;
     color: white;
@@ -471,4 +481,38 @@ padding: 0.6rem 1.2rem;
       padding: 0 1rem;
     }
   }
-  
+
+  @keyframes fadeHeroUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.services,
+.statsSection,
+.testimonials,
+.ctaSection {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+
+  &.visible {
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+}
