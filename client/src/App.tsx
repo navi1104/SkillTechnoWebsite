@@ -23,6 +23,7 @@ import AdminLogin from './pages/AdminLogin';
 import ProtectedRoute from './routes/ProtectedRoute';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import BlogDetail from './pages/BlogDetail';
+import Gallery from './pages/Gallery';
 
 const App = () => {
   return (
@@ -39,8 +40,9 @@ const App = () => {
         <Route path="/training" element={<Training />} />
         <Route path="/hot-jobs" element={<HotJobs />} />
         <Route path="/blogs" element={<Blogs />} />
-           <Route path="/blogs" element={<Blogs />} />
-          <Route path="/blogs/:id" element={<BlogDetail />} />
+        <Route path="/blogs" element={<Blogs />} />
+        <Route path="/gallery" element={<Gallery />} />
+        <Route path="/blogs/:id" element={<BlogDetail />} />
         <Route path="/course-info/:id" element={<CourseInfo />} />
         <Route path="/contact-us" element={<ContactUs />} />
         <Route path="/faq" element={<FAQ />} />
