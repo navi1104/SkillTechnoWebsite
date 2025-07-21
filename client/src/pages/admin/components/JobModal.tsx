@@ -45,6 +45,22 @@ const JobModal: React.FC<Props> = ({ job, onClose, onSave }) => {
     onSave(formData);
   };
 
+  const handleSalaryInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const input = e.target.value;
+
+  // Allow only digits and commas
+  const numericString = input.replace(/[^\d,]/g, '');
+
+  // Remove all commas and parse the number
+  const rawNumber = parseInt(numericString.replace(/,/g, ''), 10) || 0;
+
+  setFormData((prev) => ({
+    ...prev,
+    salary: rawNumber,
+  }));
+};
+
+
   return (
     <motion.div className={styles.backdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
       <motion.div
@@ -59,42 +75,103 @@ const JobModal: React.FC<Props> = ({ job, onClose, onSave }) => {
         </div>
 
         <div className={styles.form}>
-          <input name="title" placeholder="Job Title" value={formData.title} onChange={handleChange} />
-          <div className={styles.row}>
-            <input
-              name="salary"
-              type="number"
-              placeholder="Salary"
-              value={formData.salary}
-              onChange={handleChange}
-            />
-            <select name="salaryType" value={formData.salaryType} onChange={handleChange}>
-              <option value="per month">Per Month</option>
-              <option value="per year">Per Year</option>
-            </select>
-          </div>
-          <input name="industry" placeholder="Industry" value={formData.industry} onChange={handleChange} />
-          <input name="location" placeholder="Location" value={formData.location} onChange={handleChange} />
-          <select name="type" value={formData.type} onChange={handleChange}>
-            <option value="WFH">WFH</option>
-            <option value="Offline">Offline</option>
-            <option value="Hybrid">Hybrid</option>
-          </select>
-          <input
-            name="experience"
-            type="number"
-            placeholder="Experience (in years)"
-            value={formData.experience}
-            onChange={handleChange}
-          />
-          <textarea
-            name="description"
-            placeholder="Job Description"
-            rows={5}
-            value={formData.description}
-            onChange={handleChange}
-          />
-        </div>
+  <div className={styles.formGroup}>
+    <label htmlFor="title">Job Title</label>
+    <input
+      id="title"
+      name="title"
+      placeholder="Job Title"
+      value={formData.title}
+      onChange={handleChange}
+    />
+  </div>
+
+  <div className={`${styles.formGroup} ${styles.row}`}>
+    <div>
+      <label htmlFor="salary">Salary</label>
+    <input
+  name="salary"
+  type="text"
+  placeholder="Salary (e.g., 50,000)"
+  value={formData.salary.toLocaleString()}
+  onChange={handleSalaryInput}
+/>
+
+    </div>
+    <div>
+      <label htmlFor="salaryType">Salary Type</label>
+      <select
+        id="salaryType"
+        name="salaryType"
+        value={formData.salaryType}
+        onChange={handleChange}
+      >
+        <option value="per month">Per Month</option>
+        <option value="per year">Per Year</option>
+      </select>
+    </div>
+  </div>
+
+  <div className={styles.formGroup}>
+    <label htmlFor="industry">Industry</label>
+    <input
+      id="industry"
+      name="industry"
+      placeholder="Industry"
+      value={formData.industry}
+      onChange={handleChange}
+    />
+  </div>
+
+  <div className={styles.formGroup}>
+    <label htmlFor="location">Location</label>
+    <input
+      id="location"
+      name="location"
+      placeholder="Location"
+      value={formData.location}
+      onChange={handleChange}
+    />
+  </div>
+
+  <div className={styles.formGroup}>
+    <label htmlFor="type">Work Type</label>
+    <select
+      id="type"
+      name="type"
+      value={formData.type}
+      onChange={handleChange}
+    >
+      <option value="WFH">WFH</option>
+      <option value="Offline">Offline</option>
+      <option value="Hybrid">Hybrid</option>
+    </select>
+  </div>
+
+  <div className={styles.formGroup}>
+    <label htmlFor="experience">Experience (Years)</label>
+    <input
+      id="experience"
+      name="experience"
+      type="number"
+      placeholder="Experience"
+      value={formData.experience}
+      onChange={handleChange}
+    />
+  </div>
+
+  <div className={styles.formGroup}>
+    <label htmlFor="description">Job Description</label>
+    <textarea
+      id="description"
+      name="description"
+      placeholder="Job Description"
+      rows={5}
+      value={formData.description}
+      onChange={handleChange}
+    />
+  </div>
+</div>
 
         <div className={styles.actions}>
           <button className={styles.cancel} onClick={onClose}>Cancel</button>

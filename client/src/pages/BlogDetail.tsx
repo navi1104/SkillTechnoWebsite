@@ -1,6 +1,6 @@
 import React from 'react'
 
-const GalleryUploader = () => {
+const BlogDetail = () => {
   return (
     <div>
       
@@ -8,4 +8,4 @@ const GalleryUploader = () => {
   )
 }
 
-export default GalleryUploader
+export default BlogDetail
