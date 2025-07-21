@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap');
+
+.careersPage {
+  padding: 6rem 2rem 3rem;
+  margin: 0 auto;
+  font-family: 'Playfair Display', serif;
+  max-width: 100%;
+  width: 100%;
+
+  @media (min-width: 1024px) {
+    padding-left: 6rem;
+    padding-right: 6rem;
+  }
+
+  .heading {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: #111;
+    text-align: left;
+  }
+
+  .sub {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 2.5rem;
+    text-align: left;
+  }
+}
+
+.jobList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.jobItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 1.8rem 2.5rem;
+  text-decoration: none;
+  color: #111;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  max-width: 100%;
+  width: 100%;
+
+  &:hover {
+    border-color: #000;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    transform: translateY(-4px);
+  }
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+}
+
+.infoSection {
+  flex: 1;
+
+  h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.4rem;
+    color: #111;
+    text-align: left;
+  }
+
+  .meta {
+    font-size: 0.95rem;
+    color: #555;
+    text-align: left;
+
+    span {
+      margin-right: 1rem;
+    }
+  }
+}
+
+.salarySection {
+  text-align: right;
+  min-width: 200px;
+
+  .salary {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #222;
+  }
+
+  .cta {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: #0071e3;
+  }
+
+  @media (max-width: 768px) {
+    text-align: left;
+    margin-top: 0.5rem;
+  }
+}
+.searchBar {
+  position: sticky;
+  top: 4.5rem; // adjust based on your navbar height
+  z-index: 10;
+  background: #fff;
+  padding: 0.8rem 1.2rem;
+  width: 100%;
+  max-width: 500px;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  transition: 0.3s ease;
+  font-family: inherit;
+
+  &:focus {
+    border-color: #000;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+  }
+
+  @media (max-width: 768px) {
+    top: 4rem; // slightly less for mobile navbar
+  }
+}
+
+
+.noResults {
+  font-size: 1.1rem;
+  color: #888;
+  margin-top: 2rem;
+  text-align: center;
+}

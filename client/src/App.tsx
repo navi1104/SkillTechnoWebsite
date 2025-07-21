@@ -11,7 +11,7 @@ import Home from './pages/Home';
 import AboutUs from './pages/AboutUs';
 import ManpowerServices from './pages/ManpowerServices';
 import Training from './pages/Training';
-import HotJobs from './pages/HotJobs';
+import HotJobs from './pages/Careers';
 import Blogs from './pages/Blogs';
 import ContactUs from './pages/ContactUs';
 import FAQ from './pages/FAQ';
@@ -24,6 +24,8 @@ import ProtectedRoute from './routes/ProtectedRoute';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import BlogDetail from './pages/BlogDetail';
 import Gallery from './pages/Gallery';
+import Careers from './pages/Careers';
+import JobInfo from './pages/JobInfo';
 
 const App = () => {
   return (
@@ -38,7 +40,8 @@ const App = () => {
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/manpower-services" element={<ManpowerServices />} />
         <Route path="/training" element={<Training />} />
-        <Route path="/hot-jobs" element={<HotJobs />} />
+        <Route path="/careers" element={<Careers />} />
+        <Route path="/careers/:id" element={<JobInfo />} />
         <Route path="/blogs" element={<Blogs />} />
         <Route path="/blogs" element={<Blogs />} />
         <Route path="/gallery" element={<Gallery />} />

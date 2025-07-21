@@ -8,9 +8,9 @@ const navItems = [
   { text: 'About Us', path: '/about-us' },
   { text: 'Manpower', path: '/manpower-services' },
   { text: 'Training', path: '/training' },
-  { text: 'Careers', path: '/hot-jobs' },
+  { text: 'Careers', path: '/careers' },
   { text: 'Gallery', path: '/gallery' },
-  { text: 'Blog', path: '/blogs' },
+  { text: 'Blogs', path: '/blogs' },
   { text: 'Contact', path: '/contact-us' },
   { text: 'FAQ', path: '/faq' },
 ];
