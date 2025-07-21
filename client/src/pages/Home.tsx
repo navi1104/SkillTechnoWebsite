@@ -81,16 +81,7 @@ useEffect(() => {
   },
 ];
 
-// const [currentIndex, setCurrentIndex] = useState(0);
-// const testimonialRef = useRef(null);
-// const [isVisible, setIsVisible] = useState(false);
 
-// useEffect(() => {
-//   const interval = setInterval(() => {
-//     setCurrentIndex((prevIndex) => (prevIndex + 1) % testimonials.length);
-//   }, 2000);
-//   return () => clearInterval(interval);
-// }, []);
 
 useEffect(() => {
   const animateCount = (id: string, target: number) => {
@@ -112,31 +103,11 @@ useEffect(() => {
 }, []);
 
 
-// useEffect(() => {
-//   const observer = new IntersectionObserver(
-//     (entries) => {
-//       entries.forEach((entry) => {
-//         if (entry.isIntersecting) {
-//           setIsVisible(true);
-//         }
-//       });
-//     },
-//     { threshold: 0.2 }
-//   );
-
-//   if (testimonialRef.current) {
-//     observer.observe(testimonialRef.current);
-//   }
-
-//   return () => {
-//     if (testimonialRef.current) {
-//       observer.unobserve(testimonialRef.current);
-//     }
-//   };
-// }, []);
 
 
-   const cardsRef = useRef<(HTMLAnchorElement | null)[]>([]);
+
+
+  const cardsRef = useRef<(HTMLAnchorElement | null)[]>([]);
   const [visibleCards, setVisibleCards] = useState<number[]>([]);
 
   useEffect(() => {
