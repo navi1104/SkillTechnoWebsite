@@ -1,19 +1,45 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import styles from './CourseInfo.module.scss';
-import { Link } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
+import { doc, getDoc } from 'firebase/firestore';
+import { db } from '../firebase/firebase';
+import { Course } from '../types/Course';// assuming you have this type
 
 const CourseInfo = () => {
-  const course = {
-    name: 'IELTS Coaching',
-    mode: 'Offline & Online',
-    duration: '8 weeks',
-    description: `
-      Our IELTS coaching program is tailored to help students master Listening, Reading, Writing, and Speaking.
-      With structured sessions, full-length mock tests, personalized feedback, and seasoned mentors, 
-      our program ensures comprehensive preparation and confidence for your exam.
-    `,
-    imageUrl: 'https://images.unsplash.com/photo-1607746882042-944635dfe10e', // Sample Unsplash
-  };
+  const { id } = useParams<{ id: string }>();
+  const [course, setCourse] = useState<Course | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!id) return;
+
+    const fetchCourse = async () => {
+      try {
+        const docRef = doc(db, 'courses', id);
+        const docSnap = await getDoc(docRef);
+
+        if (docSnap.exists()) {
+          setCourse({ id: docSnap.id, ...docSnap.data() } as Course);
+        } else {
+          console.error('Course not found');
+        }
+      } catch (error) {
+        console.error('Error fetching course:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchCourse();
+  }, [id]);
+
+  if (loading) {
+    return <p className={styles.loading}>Loading course details...</p>;
+  }
+
+  if (!course) {
+    return <p className={styles.error}>Course not found.</p>;
+  }
 
   return (
     <div className={styles.courseInfo}>

@@ -11,6 +11,7 @@ const Sidebar = () => {
         <NavLink to="/admin/blogs" className={({ isActive }) => isActive ? styles.active : ''}>Blog Uploader</NavLink>
         <NavLink to="/admin/gallery" className={({ isActive }) => isActive ? styles.active : ''}>Gallery Uploader</NavLink>
         <NavLink to="/admin/jobs" className={({ isActive }) => isActive ? styles.active : ''}>Job Listings</NavLink>
+        <NavLink to="/admin/course-manager" className={({ isActive }) => isActive ? styles.active : ''}>Course Manager</NavLink>
       </nav>
     </div>
   );
