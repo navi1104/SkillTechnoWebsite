@@ -12,18 +12,8 @@ doc,
   updateDoc,
 } from 'firebase/firestore';
 import JobModal from './components/JobModal';
+import { Job } from '../../types/Job';
 
-export interface Job {
-  id?: string;
-  title: string;
-  salary: number;
-  salaryType: 'per month' | 'per year';
-  industry: string;
-  location: string;
-  type: 'WFH' | 'Offline' | 'Hybrid';
-  experience: number;
-  description: string;
-}
 
 const JobListings: React.FC = () => {
   const [jobs, setJobs] = useState<Job[]>([]);

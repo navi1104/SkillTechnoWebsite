@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import styles from './JobModal.module.scss';
 import { motion } from 'framer-motion';
-import { Job } from '../JobListings';
+import { Job } from '../../../types/Job';
 
 interface Props {
   job: Job | null;
@@ -19,11 +19,18 @@ const JobModal: React.FC<Props> = ({ job, onClose, onSave }) => {
     type: 'WFH',
     experience: 0,
     description: '',
+      applicants: []
   });
 
-  useEffect(() => {
-    if (job) setFormData(job);
-  }, [job]);
+ useEffect(() => {
+  if (job) {
+    setFormData({
+      ...job,
+      applicants: job.applicants ?? [], // ✅ fallback to empty array
+    });
+  }
+}, [job]);
+
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
