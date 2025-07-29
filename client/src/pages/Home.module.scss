@@ -71,7 +71,7 @@
   /* Hero Section */
 .hero {
   position: relative;
-  min-height: 70vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -432,39 +432,61 @@ padding: 0.6rem 1.2rem;
 
   
   /* CTA Section */
-  .ctaSection {
-    font-family: 'Playfair';
-    padding: 4rem 2rem;
-    background: #111;
-    color: white;
-    text-align: center;
-  
-    h2 {
-      font-size: 2rem;
-      margin-bottom: 1rem;
-    }
-  
-    p {
-      margin-bottom: 2rem;
-      font-size: 1.1rem;
-      opacity: 0.9;
-    }
-  
-    .ctaBtn {
-      background-color: #dba400;
-      padding: 0.8rem 2rem;
-      border-radius: 50px;
-      color: #000;
-      font-weight: bold;
-      text-decoration: none;
-      transition: all 0.3s ease-in-out;
-  
-      &:hover {
-        background-color: #f6c100;
-        transform: scale(1.05);
-      }
+.ctaSection {
+  font-family: 'Playfair Display', serif;
+  padding: 3rem 1rem;
+  background: url("../assets/images/ctabg2.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 55vh;
+  color: #111111;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  h2 {
+    font-size: 2.8rem;
+    font-weight: 1000;
+    margin-bottom: 1rem;
+    letter-spacing: -0.5px;
+  }
+
+  p {
+    font-size: 1.4rem;
+    max-width: 700px;
+    opacity: 0.85;
+    font-weight: 500;
+    margin-bottom: 3rem;
+    line-height: 1.7;
+  }
+
+  .ctaBtn {
+    background-color: #b4975a;
+    padding: 0.9rem 2.5rem;
+    min-width: 200px;
+    font-size: 1.1rem;
+    border-radius: 60px;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+    margin-top: -2rem; 
+
+    &:hover {
+      background-color: #9c834d;
+      transform: scale(1.06);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
     }
   }
+}
+
+
   
   /* Responsiveness */
   @media (max-width: 768px) {

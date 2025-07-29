@@ -68,13 +68,21 @@ const JobInfo = () => {
       const resumeUrl = await getDownloadURL(storageRef);
 
       const applicantRef = doc(db, 'jobs', jobId, 'applicants', form.phone);
-      await setDoc(applicantRef, {
-        fullName: form.fullName,
-        email: form.email,
-        phone: form.phone,
-        resumeUrl,
-        appliedAt: new Date(),
-      });
+const applicantSnap = await getDoc(applicantRef);
+
+if (applicantSnap.exists()) {
+  showSnackbar('⚠️ You have already applied for this job.');
+  return;
+}
+
+await setDoc(applicantRef, {
+  fullName: form.fullName,
+  email: form.email,
+  phone: form.phone,
+  resumeUrl,
+  appliedAt: new Date(),
+});
+
 
       setShowModal(false);
       showSnackbar('✅ Application submitted successfully!');
