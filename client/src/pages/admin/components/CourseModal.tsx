@@ -25,18 +25,44 @@ const CourseModal = ({ initialData, onClose }: Props) => {
     imageUrl: initialData?.imageUrl || '',
   });
 
-  const [durationValue, setDurationValue] = useState('');
-const [durationUnit, setDurationUnit] = useState('weeks');
-const handleDurationChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-  const value = e.target.value;
-  if (/^\d*$/.test(value)) setDurationValue(value); // Only allow numbers
-};
-
-const handleUnitChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-  setDurationUnit(e.target.value);
-};
+//   const [durationValue, setDurationValue] = useState('');
+// const [durationUnit, setDurationUnit] = useState('weeks');
+// const handleDurationChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+//   const value = e.target.value;
+//   if (/^\d*$/.test(value)) setDurationValue(value); // Only allow numbers
+// };
 
 
+
+// const handleUnitChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+//   setDurationUnit(e.target.value);
+// };
+
+// parse and initialize duration state from initialData.duration
+  const parseDuration = (d?: string) => {
+    if (!d) return { value: '', unit: 'weeks' };
+    const m = d.trim().match(/^(\d+)\s*(hours|days|weeks|months)?$/i);
+    if (!m) return { value: '', unit: 'weeks' };
+    return { value: m[1], unit: (m[2] || 'weeks').toLowerCase() };
+  };
+
+  const initialDur = parseDuration(initialData?.duration);
+  const [durationValue, setDurationValue] = useState(initialDur.value);
+  const [durationUnit, setDurationUnit] = useState(initialDur.unit);
+
+  // keep formData.duration in sync with the numeric value + unit
+  React.useEffect(() => {
+    setFormData(fd => ({ ...fd, duration: durationValue ? `${durationValue} ${durationUnit}` : '' }));
+  }, [durationValue, durationUnit]);
+
+  const handleDurationChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    if (/^\d*$/.test(value)) setDurationValue(value); // Only allow numbers
+  };
+
+  const handleUnitChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    setDurationUnit(e.target.value);
+  };
   const [uploading, setUploading] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -56,6 +82,7 @@ const handleUnitChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
   };
 
   const handleSubmit = async () => {
+    console.log(formData)
     if (!formData.name || !formData.mode || !formData.duration || !formData.description || !formData.imageUrl) {
       alert('All fields are required');
       return;
