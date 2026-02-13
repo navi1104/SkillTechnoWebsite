@@ -4,6 +4,8 @@ import { FaUserTie, FaUsersCog, FaChartLine } from 'react-icons/fa';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import ClientScroller from '../components/ClientScroller/ClientScroller';
+import { Link } from 'react-router-dom';
+
 
 const ManpowerServices = () => {
 useEffect(() => {
@@ -64,7 +66,11 @@ Crafted for institutions seeking the exceptional. We don’t just hire — we em
       Let’s elevate your workforce. We work discreetly, efficiently, and with unmatched
       professionalism.
     </p>
-    <button>Get in Touch</button>
+
+    <Link to="/contact-us" className={styles.closing}><button
+
+    >Get in Touch</button></Link>
+    
   </section>
 </div>
 );
