@@ -1,139 +1,460 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap');
+// ==========================================
+// CAREERS PAGE - FORTUNE 500 PROFESSIONAL DESIGN
+// ==========================================
+
+:root {
+  --color-primary: #b4975a;
+  --color-dark: #1a1510;
+  --color-text: #2d2d2d;
+  --color-text-light: #6b6b6b;
+  --color-bg: #ffffff;
+  --color-bg-light: #fafafa;
+  --color-border: #e5e5e5;
+  
+  --font-display: 'Cormorant Garamond', 'Playfair Display', serif;
+  --font-body: 'Inter', -apple-system, system-ui, sans-serif;
+  
+  --max-width: 1200px;
+  --spacing-unit: 8px;
+}
 
 .careersPage {
-  padding: 6rem 2rem 3rem;
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.container {
+  max-width: var(--max-width);
   margin: 0 auto;
-  font-family: 'Playfair Display', serif;
-  max-width: 100%;
-  width: 100%;
-
-  @media (min-width: 1024px) {
-    padding-left: 6rem;
-    padding-right: 6rem;
-  }
-
-  .heading {
-    font-size: 2.5rem;
-    margin-bottom: 0.5rem;
-    color: #111;
-    text-align: left;
-  }
-
-  .sub {
-    font-size: 1.1rem;
-    color: #555;
-    margin-bottom: 2.5rem;
-    text-align: left;
-  }
+  padding: 0 calc(var(--spacing-unit) * 3);
 }
 
-.jobList {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+// ==========================================
+// HERO SECTION
+// ==========================================
+.hero {
+  background: linear-gradient(to bottom, #f8f8f8 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--color-border);
+  padding: calc(var(--spacing-unit) * 15) 0 calc(var(--spacing-unit) * 10);
+  margin-top: 70px;
+  text-align: center;
 }
 
-.jobItem {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 12px;
-  padding: 1.8rem 2.5rem;
-  text-decoration: none;
-  color: #111;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-  max-width: 100%;
-  width: 100%;
-
-  &:hover {
-    border-color: #000;
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
-    transform: translateY(-4px);
+.heroContainer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 calc(var(--spacing-unit) * 3);
+  
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 500;
+    color: var(--color-dark);
+    margin: 0 0 calc(var(--spacing-unit) * 2);
+    line-height: 1.2;
+    letter-spacing: -0.5px;
   }
-
-  @media (max-width: 768px) {
+  
+  p {
+    font-size: 1.125rem;
+    color: var(--color-text-light);
+    margin: 0 0 calc(var(--spacing-unit) * 6);
+  }
+  
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(var(--spacing-unit) * 4);
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  
+  .stat {
+    display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-    padding: 1.5rem;
-  }
-}
-
-.infoSection {
-  flex: 1;
-
-  h2 {
-    font-size: 1.4rem;
-    margin-bottom: 0.4rem;
-    color: #111;
-    text-align: left;
-  }
-
-  .meta {
-    font-size: 0.95rem;
-    color: #555;
-    text-align: left;
-
-    span {
-      margin-right: 1rem;
+    gap: calc(var(--spacing-unit) * 1);
+    
+    .statNumber {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      line-height: 1;
+    }
+    
+    .statLabel {
+      font-size: 0.875rem;
+      color: var(--color-text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
   }
 }
 
-.salarySection {
-  text-align: right;
-  min-width: 200px;
+// ==========================================
+// JOBS SECTION
+// ==========================================
+.jobsSection {
+  padding: calc(var(--spacing-unit) * 10) 0;
+}
 
-  .salary {
-    font-weight: 600;
+.searchContainer {
+  margin-bottom: calc(var(--spacing-unit) * 6);
+  
+  .searchBar {
+    width: 100%;
+    padding: calc(var(--spacing-unit) * 2);
     font-size: 1rem;
-    color: #222;
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    margin-bottom: calc(var(--spacing-unit) * 3);
+    transition: all 0.2s ease;
+    
+    &:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(180, 151, 90, 0.1);
+    }
+    
+    &::placeholder {
+      color: #999;
+    }
   }
-
-  .cta {
-    margin-top: 0.5rem;
-    font-size: 0.9rem;
-    color: #0071e3;
+  
+  .filters {
+    display: flex;
+    gap: calc(var(--spacing-unit) * 1.5);
+    flex-wrap: wrap;
   }
-
-  @media (max-width: 768px) {
-    text-align: left;
-    margin-top: 0.5rem;
+  
+  .filterBtn {
+    padding: calc(var(--spacing-unit) * 1.5) calc(var(--spacing-unit) * 3);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    font-family: var(--font-body);
+    color: var(--color-text-light);
+    background: var(--color-bg-light);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      border-color: var(--color-primary);
+      color: var(--color-text);
+    }
+    
+    &.active {
+      background: var(--color-primary);
+      color: #ffffff;
+      border-color: var(--color-primary);
+    }
   }
 }
-.searchBar {
-  position: sticky;
-  top: 4.5rem; // adjust based on your navbar height
-  z-index: 10;
-  background: #fff;
-  padding: 0.8rem 1.2rem;
-  width: 100%;
-  max-width: 500px;
-  font-size: 1rem;
-  margin-bottom: 2rem;
-  border: 1px solid #ccc;
+
+// Job List
+.jobList {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing-unit) * 3);
+}
+
+.jobCard {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  outline: none;
-  transition: 0.3s ease;
-  font-family: inherit;
-
-  &:focus {
-    border-color: #000;
-    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+  padding: calc(var(--spacing-unit) * 4);
+  text-decoration: none;
+  color: var(--color-text);
+  transition: all 0.2s ease;
+  
+  &:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    
+    .viewDetails {
+      color: var(--color-primary);
+      
+      svg {
+        transform: translateX(4px);
+      }
+    }
   }
-
-  @media (max-width: 768px) {
-    top: 4rem; // slightly less for mobile navbar
+  
+  .jobHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: calc(var(--spacing-unit) * 3);
+    gap: calc(var(--spacing-unit) * 3);
+    
+    h2 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--color-dark);
+      margin: 0 0 calc(var(--spacing-unit) * 1.5);
+      line-height: 1.3;
+    }
+    
+    .jobMeta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: calc(var(--spacing-unit) * 2);
+      
+      .metaItem {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(var(--spacing-unit) * 0.75);
+        font-size: 0.9375rem;
+        color: var(--color-text-light);
+        
+        svg {
+          color: var(--color-text-light);
+        }
+        
+        &.typeBadge {
+          padding: calc(var(--spacing-unit) * 0.75) calc(var(--spacing-unit) * 1.5);
+          background: rgba(180, 151, 90, 0.1);
+          color: var(--color-primary);
+          border-radius: 4px;
+          font-weight: 500;
+          text-transform: capitalize;
+        }
+      }
+    }
+    
+    .salarySection {
+      flex-shrink: 0;
+      text-align: right;
+      
+      .salary {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--color-dark);
+        white-space: nowrap;
+      }
+    }
+  }
+  
+  .jobFooter {
+    padding-top: calc(var(--spacing-unit) * 3);
+    border-top: 1px solid var(--color-border);
+    
+    .viewDetails {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(var(--spacing-unit) * 1);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--color-text);
+      transition: all 0.2s ease;
+      
+      svg {
+        transition: transform 0.2s ease;
+      }
+    }
   }
 }
 
+// Loading State
+.loadingState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--spacing-unit) * 10) 0;
+  
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--color-border);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-bottom: calc(var(--spacing-unit) * 2);
+  }
+  
+  p {
+    color: var(--color-text-light);
+  }
+}
 
-.noResults {
-  font-size: 1.1rem;
-  color: #888;
-  margin-top: 2rem;
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// Empty State
+.emptyState {
   text-align: center;
+  padding: calc(var(--spacing-unit) * 10) calc(var(--spacing-unit) * 3);
+  
+  .emptyIcon {
+    font-size: 4rem;
+    margin-bottom: calc(var(--spacing-unit) * 2);
+    opacity: 0.5;
+  }
+  
+  h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--color-dark);
+    margin: 0 0 calc(var(--spacing-unit) * 1);
+  }
+  
+  p {
+    font-size: 1rem;
+    color: var(--color-text-light);
+    margin: 0 0 calc(var(--spacing-unit) * 4);
+  }
+  
+  .clearBtn {
+    padding: calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 4);
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: var(--font-body);
+    color: #ffffff;
+    background: var(--color-primary);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      background: var(--color-dark);
+    }
+  }
+}
+
+// ==========================================
+// CTA SECTION
+// ==========================================
+.ctaSection {
+  background: var(--color-bg-light);
+  border-top: 1px solid var(--color-border);
+  padding: calc(var(--spacing-unit) * 10) 0;
+}
+
+.ctaContainer {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 calc(var(--spacing-unit) * 3);
+  text-align: center;
+  
+  h2 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--color-dark);
+    margin: 0 0 calc(var(--spacing-unit) * 2);
+  }
+  
+  p {
+    font-size: 1.0625rem;
+    color: var(--color-text-light);
+    margin: 0 0 calc(var(--spacing-unit) * 4);
+  }
+  
+  .ctaButton {
+    display: inline-block;
+    padding: calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 5);
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--color-primary);
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      background: var(--color-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+  }
+}
+
+// ==========================================
+// RESPONSIVE DESIGN
+// ==========================================
+@media (max-width: 768px) {
+  .hero {
+    padding: calc(var(--spacing-unit) * 12) 0 calc(var(--spacing-unit) * 8);
+    margin-top: 65px;
+    
+    .heroContainer {
+      h1 {
+        font-size: 2rem;
+      }
+      
+      .stats {
+        grid-template-columns: 1fr;
+        gap: calc(var(--spacing-unit) * 3);
+      }
+      
+      .stat {
+        .statNumber {
+          font-size: 2rem;
+        }
+      }
+    }
+  }
+  
+  .jobsSection {
+    padding: calc(var(--spacing-unit) * 6) 0;
+  }
+  
+  .jobCard {
+    padding: calc(var(--spacing-unit) * 3);
+    
+    .jobHeader {
+      flex-direction: column;
+      align-items: flex-start;
+      
+      .salarySection {
+        width: 100%;
+        text-align: left;
+      }
+    }
+    
+    .jobMeta {
+      flex-direction: column;
+      gap: calc(var(--spacing-unit) * 1.5);
+      align-items: flex-start;
+    }
+  }
+  
+  .ctaSection {
+    padding: calc(var(--spacing-unit) * 8) 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: calc(var(--spacing-unit) * 10) 0 calc(var(--spacing-unit) * 6);
+    margin-top: 58px;
+    
+    .heroContainer h1 {
+      font-size: 1.75rem;
+    }
+  }
+  
+  .container,
+  .heroContainer,
+  .ctaContainer {
+    padding: 0 calc(var(--spacing-unit) * 2);
+  }
+  
+  .searchContainer .filters {
+    .filterBtn {
+      flex: 1;
+      min-width: calc(50% - calc(var(--spacing-unit) * 0.75));
+      text-align: center;
+    }
+  }
 }

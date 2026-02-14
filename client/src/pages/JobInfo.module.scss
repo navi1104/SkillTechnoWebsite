@@ -1,36 +1,231 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap');
+// ==========================================
+// JOB INFO PAGE - FORTUNE 500 PROFESSIONAL DESIGN
+// ==========================================
 
+:root {
+  --color-primary: #b4975a;
+  --color-dark: #1a1510;
+  --color-text: #2d2d2d;
+  --color-text-light: #6b6b6b;
+  --color-bg: #ffffff;
+  --color-bg-light: #fafafa;
+  --color-border: #e5e5e5;
+  --color-success: #22c55e;
+  --color-error: #ef4444;
+  
+  --font-display: 'Cormorant Garamond', 'Playfair Display', serif;
+  --font-body: 'Inter', -apple-system, system-ui, sans-serif;
+  
+  --max-width: 1000px;
+  --spacing-unit: 8px;
+}
 
-.back {
-  display: inline-block;
-  margin-bottom: 2rem;
-  font-size: 1rem;
-  color: #000000;
-  text-decoration: none;
-  transition: color 0.3s ease;
+.jobInfo {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
 
-  &:hover {
-    color: #000;
-    text-decoration: underline;
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 calc(var(--spacing-unit) * 3);
+}
+
+// ==========================================
+// LOADING & ERROR STATES
+// ==========================================
+.loadingContainer,
+.errorContainer {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--spacing-unit) * 8);
+  margin-top: 70px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.errorContainer {
+  text-align: center;
+  
+  h2 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--color-dark);
+    margin: 0 0 calc(var(--spacing-unit) * 2);
+  }
+  
+  p {
+    font-size: 1rem;
+    color: var(--color-text-light);
+    margin: 0 0 calc(var(--spacing-unit) * 4);
+  }
+  
+  .backButton {
+    display: inline-block;
+    padding: calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 4);
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--color-primary);
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      background: var(--color-dark);
+    }
   }
 }
 
-.applyBtn {
-  margin-top: 2rem;
-  background: #111;
-  color: white;
-  padding: 0.8rem 1.6rem;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  font-family: inherit;
-  transition: 0.3s;
+// ==========================================
+// HERO SECTION
+// ==========================================
+.hero {
+  background: linear-gradient(to bottom, #f8f8f8 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--color-border);
+  padding: calc(var(--spacing-unit) * 12) 0 calc(var(--spacing-unit) * 8);
+  margin-top: 70px;
+}
 
-  &:hover {
-    background: #333;
+.heroContainer {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 calc(var(--spacing-unit) * 3);
+  
+  .backButton {
+    display: inline-block;
+    padding: calc(var(--spacing-unit) * 1.5) 0;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-text-light);
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-bottom: calc(var(--spacing-unit) * 4);
+    transition: color 0.2s ease;
+    font-family: var(--font-body);
+    
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+  
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    font-weight: 500;
+    color: var(--color-dark);
+    margin: 0 0 calc(var(--spacing-unit) * 3);
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+  }
+  
+  .metaInfo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--spacing-unit) * 3);
+    margin-bottom: calc(var(--spacing-unit) * 3);
+    
+    .metaItem {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(var(--spacing-unit) * 1);
+      font-size: 1rem;
+      color: var(--color-text-light);
+      
+      svg {
+        color: var(--color-text-light);
+      }
+    }
+    
+    .typeBadge {
+      padding: calc(var(--spacing-unit) * 0.75) calc(var(--spacing-unit) * 2);
+      background: rgba(180, 151, 90, 0.1);
+      color: var(--color-primary);
+      border-radius: 4px;
+      font-weight: 500;
+      font-size: 0.9375rem;
+      text-transform: capitalize;
+    }
+  }
+  
+  .salary {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--color-primary);
   }
 }
 
+// ==========================================
+// MAIN CONTENT SECTION
+// ==========================================
+.mainSection {
+  padding: calc(var(--spacing-unit) * 8) 0;
+}
+
+.content {
+  margin-bottom: calc(var(--spacing-unit) * 6);
+  
+  h2 {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 500;
+    color: var(--color-dark);
+    margin: 0 0 calc(var(--spacing-unit) * 3);
+  }
+  
+  .description {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: var(--color-text);
+    white-space: pre-line;
+  }
+}
+
+.applySection {
+  padding-top: calc(var(--spacing-unit) * 4);
+  border-top: 1px solid var(--color-border);
+  
+  .applyBtn {
+    padding: calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 5);
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: var(--font-body);
+    color: #ffffff;
+    background: var(--color-primary);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      background: var(--color-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+  }
+}
+
+// ==========================================
+// MODAL STYLES
+// ==========================================
 .modalOverlay {
   position: fixed;
   inset: 0;
@@ -39,103 +234,218 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: calc(var(--spacing-unit) * 2);
   overflow-y: auto;
-  padding: 1rem;
 }
 
 .modal {
-  background: white;
-  padding: 2rem;
-  border-radius: 12px;
+  background: var(--color-bg);
+  padding: calc(var(--spacing-unit) * 4);
+  border-radius: 8px;
   max-width: 500px;
   width: 100%;
   position: relative;
-
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  
   h2 {
+    font-family: var(--font-display);
     font-size: 1.5rem;
-    margin-bottom: 1.2rem;
+    font-weight: 500;
+    color: var(--color-dark);
+    margin: 0 0 calc(var(--spacing-unit) * 4);
+    padding-right: calc(var(--spacing-unit) * 4);
   }
-
+  
   form {
     display: flex;
     flex-direction: column;
-
+    gap: calc(var(--spacing-unit) * 3);
+  }
+  
+  .formGroup {
+    display: flex;
+    flex-direction: column;
+    
     label {
-      margin-top: 1rem;
-      font-size: 0.95rem;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--color-text);
+      margin-bottom: calc(var(--spacing-unit) * 1);
     }
-
+    
     input {
-      margin-top: 0.4rem;
-      padding: 0.6rem;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      font-family: inherit;
-    }
-
-    .error {
-      color: red;
-      font-size: 0.85rem;
-      margin-top: 0.5rem;
-    }
-
-    .submitBtn {
-      margin-top: 1.5rem;
-      padding: 0.8rem;
-      background: #000;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-
-      &:hover {
-        background: #222;
+      padding: calc(var(--spacing-unit) * 1.5);
+      font-size: 1rem;
+      font-family: var(--font-body);
+      color: var(--color-text);
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      transition: all 0.2s ease;
+      
+      &:focus {
+        outline: none;
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px rgba(180, 151, 90, 0.1);
+      }
+      
+      &:disabled {
+        background: var(--color-bg-light);
+        cursor: not-allowed;
       }
     }
+    
+    input[type="file"] {
+      padding: calc(var(--spacing-unit) * 1);
+      cursor: pointer;
+    }
+  }
+  
+  .error {
+    color: var(--color-error);
+    font-size: 0.875rem;
+    margin-top: calc(var(--spacing-unit) * 1);
+  }
+  
+  .submitBtn {
+    padding: calc(var(--spacing-unit) * 2);
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: var(--font-body);
+    color: #ffffff;
+    background: var(--color-primary);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: calc(var(--spacing-unit) * 1);
+    
+    &:hover:not(:disabled) {
+      background: var(--color-dark);
+    }
+    
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+  
+  .closeBtn {
+    position: absolute;
+    top: calc(var(--spacing-unit) * 2);
+    right: calc(var(--spacing-unit) * 2);
+    width: calc(var(--spacing-unit) * 4);
+    height: calc(var(--spacing-unit) * 4);
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-text-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    
+    &:hover:not(:disabled) {
+      background: var(--color-bg-light);
+      color: var(--color-text);
+    }
+    
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
   }
 }
 
-.closeBtn {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  font-size: 1.5rem;
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: #666;
-
-  &:hover {
-    color: #000;
-  }
-}
-
-.notFoundContainer {
-  padding: 6rem 2rem 2rem;
-  max-width: 800px;
-  margin: 0 auto;
+// Error Modal Content
+.errorModalContent {
   text-align: center;
-  font-family: 'Playfair Display', serif;
+  
+  .errorIcon {
+    font-size: 4rem;
+    margin-bottom: calc(var(--spacing-unit) * 2);
+  }
+  
+  h2 {
+    padding-right: 0;
+    margin-bottom: calc(var(--spacing-unit) * 2);
+  }
+  
+  p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-text-light);
+    margin-bottom: calc(var(--spacing-unit) * 4);
+  }
+  
+  .errorActions {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing-unit) * 2);
+  }
+  
+  .whatsappBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--spacing-unit) * 1.5);
+    padding: calc(var(--spacing-unit) * 2);
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: var(--font-body);
+    color: #ffffff;
+    background: #25D366;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    
+    svg {
+      flex-shrink: 0;
+    }
+    
+    &:hover {
+      background: #20BA59;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    }
+  }
+  
+  .cancelBtn {
+    padding: calc(var(--spacing-unit) * 2);
+    font-size: 1rem;
+    font-weight: 500;
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background: var(--color-bg-light);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      border-color: var(--color-primary);
+    }
+  }
 }
 
-.notFound {
-  font-size: 1.4rem;
-  color: #666;
-  margin-top: 1.5rem;
-}
-
+// ==========================================
+// SNACKBAR
+// ==========================================
 .snackbar {
   position: fixed;
-  bottom: 24px;
+  bottom: calc(var(--spacing-unit) * 3);
   left: 50%;
   transform: translateX(-50%);
-  background-color: #323232;
-  color: #fff;
-  padding: 12px 20px;
-  border-radius: 6px;
+  background: var(--color-dark);
+  color: #ffffff;
+  padding: calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 3);
+  border-radius: 4px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  font-size: 0.95rem;
-  z-index: 1000;
+  font-size: 0.9375rem;
+  z-index: 10000;
   animation: fadeInOut 3s ease-in-out forwards;
   max-width: 90%;
   text-align: center;
@@ -158,66 +468,50 @@
     transform: translateX(-50%) translateY(10px);
   }
 }
-.jobDetail {
-  font-family: 'Playfair Display', serif;
-  background-color: #ffffff;
-  padding: 4rem 2rem;
-  margin: 0 auto;
-  max-width: 1100px;
-  width: 100%;
-  color: #1f1f1f;
-  line-height: 1.75;
-  display: flex;
-  flex-direction: column;
 
-  h1 {
-    font-size: 2.75rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    color: #1f1f1f;
+// ==========================================
+// RESPONSIVE DESIGN
+// ==========================================
+@media (max-width: 768px) {
+  .hero {
+    padding: calc(var(--spacing-unit) * 10) 0 calc(var(--spacing-unit) * 6);
+    margin-top: 65px;
+    
+    .heroContainer h1 {
+      font-size: 1.75rem;
+    }
+    
+    .metaInfo {
+      flex-direction: column;
+      gap: calc(var(--spacing-unit) * 2);
+    }
   }
-
-  p {
-    font-size: 1.15rem;
-    margin: 0.5rem 0;
+  
+  .mainSection {
+    padding: calc(var(--spacing-unit) * 6) 0;
   }
-
-  strong {
-    font-weight: 600;
-  }
-
-  .desc {
-    margin-top: 2rem;
-
+  
+  .modal {
+    padding: calc(var(--spacing-unit) * 3);
+    
     h2 {
-      font-size: 1.8rem;
-      margin-bottom: 1rem;
-    }
-
-    p {
-      font-size: 1.1rem;
-      white-space: pre-line;
-    }
-  }
-
-  .applyBtn {
-    align-self: flex-start;
-    margin-top: 3rem;
-    background-color: #1f1f1f;
-    color: white;
-    padding: 0.85rem 2.2rem;
-    font-size: 1rem;
-    border: none;
-    cursor: pointer;
-    border-radius: 6px;
-    transition: all 0.3s ease;
-
-    &:hover {
-      background-color: #000000;
+      font-size: 1.25rem;
     }
   }
 }
 
-
-
-
+@media (max-width: 480px) {
+  .hero {
+    padding: calc(var(--spacing-unit) * 8) 0 calc(var(--spacing-unit) * 5);
+    margin-top: 58px;
+  }
+  
+  .heroContainer,
+  .container {
+    padding: 0 calc(var(--spacing-unit) * 2);
+  }
+  
+  .modalOverlay {
+    padding: calc(var(--spacing-unit) * 1);
+  }
+}
