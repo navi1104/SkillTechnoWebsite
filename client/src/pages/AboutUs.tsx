@@ -10,11 +10,7 @@ const AboutUs = () => {
   }, []);
 
   const values = [
-    {
-      title: 'Excellence',
-      description: 'Unwavering commitment to quality in every interaction',
-      icon: '✦'
-    },
+   
     {
       title: 'Integrity',
       description: 'Built on trust, transparency, and ethical practices',
@@ -33,7 +29,7 @@ const AboutUs = () => {
   ];
 
   const milestones = [
-    { number: '10+', label: 'Years of Excellence' },
+    { number: '16+', label: 'Years of Excellence' },
     { number: '5000+', label: 'Lives Transformed' },
     { number: '200+', label: 'Corporate Partners' },
     { number: '98%', label: 'Success Rate' }
@@ -84,7 +80,7 @@ const AboutUs = () => {
             </div>
             <h3>Our Vision</h3>
             <p>
-              To be the most trusted name in skill development and talent solutions—recognized for 
+              To be the most trusted name in skill development and talent solutions, recognized for 
               transforming lives, strengthening organizations, and setting new standards of excellence 
               in education and staffing.
             </p>
@@ -111,7 +107,7 @@ const AboutUs = () => {
               
               <p>
                 An accomplished educator and visionary leader, Kamala Subramaniam founded Skill Techno 
-                with a singular purpose—to bridge the gap between potential and performance.
+                with a singular purpose, to bridge the gap between potential and performance.
               </p>
               
               <p>
@@ -122,7 +118,7 @@ const AboutUs = () => {
 
               <div className={styles.quote}>
                 <div className={styles.quoteIcon}>"</div>
-                <p>Excellence is not a destination—it's a journey we undertake with every student, 
+                <p>Excellence is not a destination, it's a journey we undertake with every student, 
                 every partner, every day.</p>
               </div>
             </div>
@@ -161,7 +157,7 @@ const AboutUs = () => {
         <div className={styles.container}>
           <div className={styles.milestonesHeader} data-aos="fade-up">
             <span className={styles.sectionLabel}>Our Journey</span>
-            <h2>A Decade of Impact</h2>
+            <h2>Over A Decade of Impact</h2>
           </div>
 
           <div className={styles.milestonesGrid}>
@@ -187,7 +183,7 @@ const AboutUs = () => {
             <h2>Our Commitment to You</h2>
             <p>
               Every program, every placement, and every promise is made to endure. We don't just 
-              train—we transform. We don't just hire—we empower. At Skill Techno, your success 
+              train, we transform. We don't just hire, we empower. At Skill Techno, your success 
               is our legacy.
             </p>
             <div className={styles.commitmentSignature}>

@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
+import StudyAbroadImage from '../assets/images/StudyAbroad.jpg';
+import TrainingImage from '../assets/images/training.webp';
 
 const Home = () => {
   // Section refs for scroll animations
@@ -151,21 +153,22 @@ const Home = () => {
     {
       to: '/training',
       title: 'Training Excellence',
-      desc: 'Master Spoken English, IELTS, Hindi, Corporate Communication, and more with our expert-led programs.',
-      icon: '📚',
+      desc: 'Master Spoken English, IELTS, GRE, PTE, French, German, Corporate Communication and more with our expert-led programs.',
+      image: TrainingImage,
+      
     },
     {
       to: '/manpower-services',
       title: 'Staffing Solutions',
       desc: 'Industry-grade manpower services that connect top talent with premium organizations.',
-      icon: '👥',
+      image: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=400&h=400&fit=crop', // Business team
     },
-    {
-      to: '/study-abroad',
-      title: 'Study Abroad',
-      desc: 'Personalized guidance and support for students aiming to pursue education overseas with confidence.',
-      icon: '🌍',
-    },
+    // {
+    //   to: '/study-abroad',
+    //   title: 'Study Abroad',
+    //   desc: 'Personalized guidance and support for students aiming to pursue education overseas with confidence.',
+    //   image: StudyAbroadImage, // International students/campus
+    // },
   ];
 
   const heroSliderSettings = {
@@ -226,7 +229,7 @@ const Home = () => {
           
           <div className={styles.heroButtons}>
             <Link to="/contact-us" className={styles.ctaBtnPrimary}>
-              <span>Get Started</span>
+              <span>Get In Touch</span>
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
@@ -239,7 +242,11 @@ const Home = () => {
           <div className={styles.heroFeatures}>
             <div className={styles.feature}>
               <div className={styles.featureIcon}>✓</div>
-              <span>10+ Years Excellence</span>
+              <span>16+ Years Excellence</span>
+            </div>
+            <div className={styles.feature}>
+              <div className={styles.featureIcon}>✓</div>
+              <span>Reliable Staffing Solutions</span>
             </div>
             <div className={styles.feature}>
               <div className={styles.featureIcon}>✓</div>
@@ -279,7 +286,9 @@ const Home = () => {
                 className={`${styles.card} ${visibleCards.includes(idx) ? styles.visible : ''}`}
                 ref={(el) => (cardsRef.current[idx] = el)}
               >
-                <div className={styles.cardIcon}>{service.icon}</div>
+                <div className={styles.cardImageWrapper}>
+                  <img src={service.image} alt={service.title} className={styles.cardImage} />
+                </div>
                 <h3>{service.title}</h3>
                 <p>{service.desc}</p>
                 <div className={styles.cardArrow}>
@@ -390,7 +399,7 @@ const Home = () => {
             exceptional careers and high-performing teams.
           </p>
           <Link to="/contact-us" className={styles.ctaBtn}>
-            <span>Start Your Journey</span>
+            <span>Reach Out To Us</span>
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
               <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
