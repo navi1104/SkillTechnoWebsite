@@ -1,9 +1,8 @@
 import React, { useEffect } from 'react';
 import styles from './ManpowerServices.module.scss';
-import { FaUserTie, FaUsersCog, FaChartLine } from 'react-icons/fa';
+import { FaUserTie, FaUsersCog, FaChartLine, FaAward, FaHandshake, FaClock, FaCheckCircle } from 'react-icons/fa';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
-import ClientScroller from '../components/ClientScroller/ClientScroller';
 import { Link } from 'react-router-dom';
 
 const ManpowerServices = () => {
@@ -27,7 +26,7 @@ const ManpowerServices = () => {
     {
       icon: <FaChartLine />,
       title: 'Workforce Consulting',
-      description: 'Aligning workforce strategy with business goals to drive performance, efficiency, and strength.',
+      description: 'Aligning human capital with business strategy for sustainable impact.',
       delay: 200
     }
   ];
@@ -104,13 +103,37 @@ const ManpowerServices = () => {
         </div>
       </section>
 
-      {/* Client Scroller */}
-      <section className={styles.clientSection}>
-        <div className={styles.clientHeader} data-aos="fade-up">
-          <span className={styles.sectionLabel}>Trusted By</span>
-          <h2>Industry Leaders Choose Us</h2>
+      {/* Why Choose Us Section */}
+      <section className={styles.whyChooseSection}>
+        <div className={styles.whyChooseHeader} data-aos="fade-up">
+          <span className={styles.sectionLabel}>Why Choose Us</span>
+          <h2>What Sets Us Apart</h2>
+          <p>Our commitment to excellence is reflected in every partnership we build</p>
         </div>
-        <ClientScroller />
+        <div className={styles.achievementsGrid}>
+          <div className={styles.achievementCard} data-aos="fade-up" data-aos-delay="300">
+            <div className={styles.achievementIcon}>
+              <FaCheckCircle />
+            </div>
+            <h3>Industry Expertise</h3>
+            <p>15+ years of deep domain knowledge across IT, Finance, Healthcare, and Manufacturing</p>
+          </div>
+          <div className={styles.achievementCard} data-aos="fade-up" data-aos-delay="100">
+            <div className={styles.achievementIcon}>
+              <FaHandshake />
+            </div>
+            <h3>Long-term Partnerships</h3>
+            <p>95% client retention rate through consistent delivery and trusted relationships</p>
+          </div>
+          <div className={styles.achievementCard} data-aos="fade-up" data-aos-delay="200">
+            <div className={styles.achievementIcon}>
+              <FaClock />
+            </div>
+            <h3>Fast Turnaround</h3>
+            <p>Average placement time of 15 days without compromising on candidate quality</p>
+          </div>
+          
+        </div>
       </section>
 
       {/* Closing CTA */}

@@ -1,11 +1,13 @@
 import React, { useEffect, useState, useRef } from 'react';
 import styles from './Training.module.scss';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { collection, onSnapshot } from 'firebase/firestore';
 import { db } from '../firebase/firebase';
 import { Course } from '../types/Course';
 
 const Training = () => {
+  const location = useLocation();
+  const coursesRef = useRef<HTMLDivElement>(null);
   const [offlineCourses, setOfflineCourses] = useState<Course[]>([]);
   const [onlineCourses, setOnlineCourses] = useState<Course[]>([]);
   const [activeTab, setActiveTab] = useState<'all' | 'offline' | 'online'>('all');
@@ -13,7 +15,18 @@ const Training = () => {
   
   const heroRef = useRef<HTMLDivElement>(null);
   const featuresRef = useRef<HTMLDivElement>(null);
-  const coursesRef = useRef<HTMLDivElement>(null);
+
+  // Scroll to courses section if navigating from CourseInfo
+  useEffect(() => {
+    if (location.state?.scrollToCourses && coursesRef.current) {
+      setTimeout(() => {
+        coursesRef.current?.scrollIntoView({ 
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }, 100);
+    }
+  }, [location]);
 
   useEffect(() => {
     const unsub = onSnapshot(collection(db, 'courses'), (snapshot) => {

@@ -55,7 +55,7 @@
     inset: 0;
     background: url('../assets/images/handshakejpg.jpg') center/cover no-repeat;
     background-attachment: fixed;
-    opacity: 0.5;
+    opacity: 0.25;
     z-index: 0;
   }
   
@@ -404,15 +404,18 @@
 }
 
 // ==========================================
-// CLIENT SECTION
+// WHY CHOOSE US SECTION
 // ==========================================
-.clientSection {
-  padding: 6rem 2rem 8rem;
+.whyChooseSection {
+  padding: 8rem 2rem;
   background: var(--color-bg-card);
   
-  .clientHeader {
+  .whyChooseHeader {
     text-align: center;
-    margin-bottom: 4rem;
+    margin-bottom: 5rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
     
     .sectionLabel {
       display: inline-block;
@@ -442,6 +445,90 @@
       font-weight: 500;
       color: var(--color-dark);
       letter-spacing: -0.5px;
+      margin-bottom: 1rem;
+    }
+    
+    p {
+      font-size: 1.125rem;
+      color: var(--color-text-light);
+      line-height: 1.7;
+    }
+  }
+  
+  .achievementsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .achievementCard {
+    background: linear-gradient(135deg, var(--color-bg) 0%, #f5f4f0 100%);
+    padding: 3rem 2rem;
+    border-radius: 16px;
+    border: 1px solid rgba(180, 151, 90, 0.1);
+    text-align: center;
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-accent) 100%);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    &:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(180, 151, 90, 0.3);
+      
+      &::before {
+        transform: scaleX(1);
+      }
+      
+      .achievementIcon {
+        transform: scale(1.1) rotate(-5deg);
+        background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+      }
+    }
+    
+    .achievementIcon {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: #ffffff;
+      background: var(--color-primary);
+      border-radius: 50%;
+      transition: var(--transition-smooth);
+      box-shadow: 0 8px 24px rgba(180, 151, 90, 0.25);
+    }
+    
+    h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--color-dark);
+      letter-spacing: -0.3px;
+    }
+    
+    p {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--color-text-light);
     }
   }
 }
@@ -612,9 +699,14 @@
   
   .intro,
   .servicesSection,
-  .clientSection,
+  .whyChooseSection,
   .closing {
     padding: 4rem 1.5rem;
+  }
+  
+  .achievementsGrid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
   }
   
   .servicesGrid {

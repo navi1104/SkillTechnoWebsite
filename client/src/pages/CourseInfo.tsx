@@ -5,12 +5,15 @@ import { doc, getDoc } from 'firebase/firestore';
 import { db } from '../firebase/firebase';
 import { Course } from '../types/Course';
 
-const CourseInfo: React.FC = () => {
+const CourseInfo = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [course, setCourse] = useState<Course | null>(null);
   const [loading, setLoading] = useState(true);
-  const [imageLoaded, setImageLoaded] = useState(false);
+
+  const handleBackToCourses = () => {
+    navigate('/training', { state: { scrollToCourses: true } });
+  };
 
   useEffect(() => {
     if (!id) return;
@@ -35,17 +38,6 @@ const CourseInfo: React.FC = () => {
     fetchCourse();
   }, [id]);
 
-  // Scroll to top on mount
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    
-    // Ensure proper mobile viewport behavior
-    const viewport = document.querySelector('meta[name="viewport"]');
-    if (viewport) {
-      viewport.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes');
-    }
-  }, []);
-
   if (loading) {
     return (
       <div className={styles.loadingContainer}>
@@ -58,10 +50,8 @@ const CourseInfo: React.FC = () => {
     return (
       <div className={styles.errorContainer}>
         <h2>Course Not Found</h2>
-        <p>The course you're looking for doesn't exist or may have been removed.</p>
-        <Link to="/training" className={styles.backButton}>
-          Back to Training
-        </Link>
+        <p>The course you're looking for doesn't exist.</p>
+        <Link to="/training" className={styles.backButton}>Back to Training</Link>
       </div>
     );
   }
@@ -71,19 +61,14 @@ const CourseInfo: React.FC = () => {
       {/* Hero Section */}
       <section className={styles.hero}>
         <div className={styles.heroContainer}>
-          <button 
-            onClick={() => navigate('/training')} 
-            className={styles.backButton}
-            aria-label="Go back to all courses"
-          >
-            Back to All Courses
+          <button onClick={handleBackToCourses} className={styles.backButton}>
+            ← Back to All Courses
           </button>
-          
           <div className={styles.heroContent}>
             <span className={styles.modeBadge}>{course.mode}</span>
             <h1>{course.name}</h1>
             <div className={styles.metaInfo}>
-              <span className={styles.duration}>{course.duration}</span>
+              <span className={styles.duration}>Duration: {course.duration}</span>
             </div>
           </div>
         </div>
@@ -94,13 +79,7 @@ const CourseInfo: React.FC = () => {
         <div className={styles.contentContainer}>
           {/* Image */}
           <div className={styles.imageSection}>
-            <img 
-              src={course.imageUrl} 
-              alt={course.name}
-              loading="lazy"
-              onLoad={() => setImageLoaded(true)}
-              style={{ opacity: imageLoaded ? 1 : 0, transition: 'opacity 0.3s ease' }}
-            />
+            <img src={course.imageUrl} alt={course.name} />
           </div>
 
           {/* Course Details */}
@@ -111,17 +90,17 @@ const CourseInfo: React.FC = () => {
             <div className={styles.highlights}>
               <h3>Course Highlights</h3>
               <ul>
-                <li>Expert-led instruction from industry professionals</li>
-                <li>Hands-on practical training with real-world projects</li>
-                <li>Industry-recognized certification upon completion</li>
-                <li>Flexible learning schedule to fit your lifestyle</li>
-                <li>Lifetime access to course materials and updates</li>
-                <li>Dedicated career placement and mentorship support</li>
+                <li>Expert-led instruction</li>
+                <li>Hands-on practical training</li>
+                <li>Industry-recognized certification</li>
+                <li>Flexible learning schedule</li>
+                <li>Lifetime access to materials</li>
+                <li>Career placement support</li>
               </ul>
             </div>
 
             <Link to="/contact-us" className={styles.enrollButton}>
-              <span>Enroll Now</span>
+              Enroll Now
             </Link>
           </div>
         </div>
@@ -131,14 +110,10 @@ const CourseInfo: React.FC = () => {
       <section className={styles.ctaSection}>
         <div className={styles.ctaContainer}>
           <h2>Ready to Get Started?</h2>
-          <p>Take the first step towards transforming your career with expert-led training</p>
+          <p>Take the first step towards transforming your career</p>
           <div className={styles.ctaButtons}>
-            <Link to="/contact-us" className={styles.primaryCta}>
-              <span>Contact Us</span>
-            </Link>
-            <Link to="/training" className={styles.secondaryCta}>
-              <span>View All Courses</span>
-            </Link>
+            <Link to="/contact-us" className={styles.primaryCta}>Contact Us</Link>
+            <Link to="/training" className={styles.secondaryCta}>View All Courses</Link>
           </div>
         </div>
       </section>

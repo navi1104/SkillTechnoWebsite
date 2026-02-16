@@ -6,12 +6,12 @@ import Footer from './components/Footer/Footer';
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
-// Dummy pages
+
 import Home from './pages/Home';
 import AboutUs from './pages/AboutUs';
 import ManpowerServices from './pages/ManpowerServices';
 import Training from './pages/Training';
-import HotJobs from './pages/Careers';
+// import HotJobs from './pages/Careers';
 import Blogs from './pages/Blogs';
 import ContactUs from './pages/ContactUs';
 import FAQ from './pages/FAQ';
@@ -26,12 +26,14 @@ import BlogDetail from './pages/BlogDetail';
 import Gallery from './pages/Gallery';
 import Careers from './pages/Careers';
 import JobInfo from './pages/JobInfo';
+import ScrollToTop from './components/ScrollToTop/ScrollToTop';
 
 const App = () => {
   return (
     <div className="appWrapper">
 
 <>
+ <ScrollToTop />
       <Navbar />
       <AuthProvider >
       <WhatsAppBubble/>
