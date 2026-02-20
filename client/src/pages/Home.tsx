@@ -217,7 +217,7 @@ const Home = () => {
         <div className={styles.heroOverlay} />
         
         <div className={styles.heroContent}>
-          <div className={styles.heroLabel}>India's Premier Training & Staffing Partner</div>
+          <div className={styles.heroLabel}>India’s Trusted Training & Manpower Solutions Partner</div>
           <h1>
             Empowering Skills,
             <span className={styles.highlight}> Elevating Careers</span>
