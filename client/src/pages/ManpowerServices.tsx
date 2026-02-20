@@ -26,7 +26,7 @@ const ManpowerServices = () => {
     {
       icon: <FaChartLine />,
       title: 'Workforce Consulting',
-      description: 'Aligning human capital with business strategy for sustainable impact.',
+      description: 'Aligning human capital with business strategy for sustainable long-term organizational impact.',
       delay: 200
     }
   ];

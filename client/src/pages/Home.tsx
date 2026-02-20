@@ -159,16 +159,16 @@ const Home = () => {
     },
     {
       to: '/manpower-services',
-      title: 'Staffing Solutions',
+      title: 'Skilled Manpower Solutions',
       desc: 'Industry-grade manpower services that connect top talent with premium organizations.',
       image: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=400&h=400&fit=crop', // Business team
     },
-    // {
-    //   to: '/study-abroad',
-    //   title: 'Study Abroad',
-    //   desc: 'Personalized guidance and support for students aiming to pursue education overseas with confidence.',
-    //   image: StudyAbroadImage, // International students/campus
-    // },
+    {
+      to: '/study-abroad',
+      title: 'Study Abroad Guidance',
+      desc: 'Personalized guidance and support for students aiming to pursue education overseas with confidence.',
+      image: StudyAbroadImage, // International students/campus
+    },
   ];
 
   const heroSliderSettings = {

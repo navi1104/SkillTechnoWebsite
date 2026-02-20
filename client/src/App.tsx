@@ -27,7 +27,7 @@ import Gallery from './pages/Gallery';
 import Careers from './pages/Careers';
 import JobInfo from './pages/JobInfo';
 import ScrollToTop from './components/ScrollToTop/ScrollToTop';
-
+import StudyAbroad from './pages/StudyAbroad'
 const App = () => {
   return (
     <div className="appWrapper">
@@ -42,6 +42,7 @@ const App = () => {
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/manpower-services" element={<ManpowerServices />} />
         <Route path="/training" element={<Training />} />
+        <Route path="/study-abroad" element={<StudyAbroad />} />
         <Route path="/careers" element={<Careers />} />
         <Route path="/careers/:id" element={<JobInfo />} />
         <Route path="/blogs" element={<Blogs />} />

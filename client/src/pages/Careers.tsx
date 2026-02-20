@@ -47,21 +47,21 @@ const Careers = () => {
       {/* Hero Section */}
       <section className={styles.hero}>
         <div className={styles.heroContainer}>
-          <h1>Join Our Team</h1>
-          <p>Discover opportunities to grow your career with Skill Techno</p>
+         <h1>Find Your Next Opportunity</h1>
+<p>Explore roles that match your skills and accelerate your career growth</p>
           <div className={styles.stats}>
             <div className={styles.stat}>
               <span className={styles.statNumber}>{jobs.length}</span>
               <span className={styles.statLabel}>Open Positions</span>
             </div>
             <div className={styles.stat}>
-              <span className={styles.statNumber}>15+</span>
+              <span className={styles.statNumber}>16+</span>
               <span className={styles.statLabel}>Years in Business</span>
             </div>
             <div className={styles.stat}>
-              <span className={styles.statNumber}>200+</span>
-              <span className={styles.statLabel}>Team Members</span>
-            </div>
+  <span className={styles.statNumber}>5000+</span>
+  <span className={styles.statLabel}>Successful Placements</span>
+</div>
           </div>
         </div>
       </section>

@@ -35,7 +35,7 @@ const Footer = () => {
             <div className={styles.footerColumn}>
               <h3>Skill Techno</h3>
               <p className={styles.description}>
-                Empowering careers through excellence in training and strategic staffing solutions since 2008.
+                Empowering careers through excellence in training and strategic staffing solutions since 2010.
               </p>
               <div className={styles.socialIcons}>
                 <a
@@ -92,8 +92,9 @@ const Footer = () => {
               <ul>
                 <li><Link to="/training">Spoken English</Link></li>
                 <li><Link to="/training">IELTS Coaching</Link></li>
+                <li><Link to="/training">GRE, PTE, SAT, FRENCH, GERMAN</Link></li>
                 <li><Link to="/training">Corporate Training</Link></li>
-                <li><Link to="/manpower-services">Staffing Solutions</Link></li>
+                <li><Link to="/manpower-services">Skilled Manpower Recruitment</Link></li>
                 <li><Link to="/study-abroad">Study Abroad</Link></li>
                 <li><Link to="/contact-us">Contact Us</Link></li>
               </ul>
