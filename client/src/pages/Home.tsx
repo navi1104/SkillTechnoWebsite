@@ -132,7 +132,7 @@ const Home = () => {
     {
       quote: 'We hired multiple resources through them. Their turnaround and quality is top-notch.',
       author: 'Vignesh K',
-      role: 'HR Manager, TechCorp',
+      role: 'HR Manager',
       rating: 5,
     },
     {

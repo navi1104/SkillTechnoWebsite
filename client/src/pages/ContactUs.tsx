@@ -436,7 +436,8 @@ const ContactUs: React.FC = () => {
                   </div>
                   <div className={styles.infoContent}>
                     <h4>Address</h4>
-                    <p>Skill Techno, 2nd Floor<br />Arcot Road, Chennai - 600024</p>
+                    <p><b>SKILL TECHNO</b><br></br>
+Ground floor, Vikas Plaza, No.37C, Velachery - Tambaram Main Rd, beside Bata showroom, Velachery, Chennai, Tamil Nadu - 600042<br /></p>
                   </div>
                 </div>
 
