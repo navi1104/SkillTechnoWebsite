@@ -35,7 +35,7 @@ const Footer = () => {
             <div className={styles.footerColumn}>
               <h3>Skill Techno</h3>
               <p className={styles.description}>
-                Empowering careers through excellence in training and strategic staffing solutions since 2010.
+                Empowering careers through excellence in training and strategic staffing solutions since 2008.
               </p>
               <div className={styles.socialIcons}>
                 <a
@@ -92,9 +92,8 @@ const Footer = () => {
               <ul>
                 <li><Link to="/training">Spoken English</Link></li>
                 <li><Link to="/training">IELTS Coaching</Link></li>
-                <li><Link to="/training">GRE, PTE, SAT, FRENCH, GERMAN</Link></li>
                 <li><Link to="/training">Corporate Training</Link></li>
-                <li><Link to="/manpower-services">Skilled Manpower Recruitment</Link></li>
+                <li><Link to="/manpower-services">Staffing Solutions</Link></li>
                 <li><Link to="/study-abroad">Study Abroad</Link></li>
                 <li><Link to="/contact-us">Contact Us</Link></li>
               </ul>
@@ -130,6 +129,20 @@ const Footer = () => {
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Google Map */}
+          <div className={styles.mapSection}>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.6238088889665!2d80.2182499!3d12.9744577!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5267f490c62d8b%3A0x782d3b9f4cef984f!2sSKILL%20TECHNO!5e0!3m2!1sen!2sin!4v1708444800000!5m2!1sen!2sin"
+              width="100%"
+              height="300"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Skill Techno Location"
+            ></iframe>
           </div>
         </div>
       </div>

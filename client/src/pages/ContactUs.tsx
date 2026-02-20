@@ -463,16 +463,17 @@ const ContactUs: React.FC = () => {
 
               {/* Map */}
               <div className={styles.mapWrapper}>
-                <iframe
-                  title="Skill Techno Location"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3105.088063460593!2d80.2177972!3d13.0604166!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5267189304dcef%3A0x8b1fd82b3bfb964d!2sArcot%20Rd%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1710000000000"
-                  width="100%"
-                  height="300"
-                  style={{ border: '0', borderRadius: '12px' }}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                ></iframe>
-              </div>
+  <iframe
+    title="Skill Techno Location"
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.9593396457376!2d80.2182498748414!3d12.974452487341182!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5267f490c62d8b%3A0x782d3b9f4cef984f!2sSKILL%20TECHNO!5e0!3m2!1sen!2sin!4v1771551575501!5m2!1sen!2sin"
+    width="100%"
+    height="300"
+    style={{ border: 0, borderRadius: "12px" }}
+    allowFullScreen
+    loading="lazy"
+    referrerPolicy="no-referrer-when-downgrade"
+  ></iframe>
+</div>
             </div>
           </div>
         </div>
