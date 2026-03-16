@@ -8,7 +8,7 @@ import styles from './AdminLogin.module.scss';
 import { FirebaseError } from 'firebase/app';
 
 
-const ADMIN_EMAIL = 'navikms@gmail.com';
+const ADMIN_EMAIL = import.meta.env.VITE_ADMIN_EMAIL;
 
 const AdminLogin = () => {
   const navigate = useNavigate();

@@ -5,11 +5,7 @@ import { db, storage } from '../firebase/firebase';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 
-// EmailJS Configuration - Add your credentials
-const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID';
-const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
-const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY';
-const WHATSAPP_NUMBER = '919876543210';
+const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER;
 
 interface Job {
   id: string;
@@ -85,7 +81,7 @@ const JobInfo = () => {
         candidate_email: form.email,
         candidate_phone: form.phone,
         resume_url: resumeUrl,
-        to_email: 'navanitkrishkm@gmail.com',
+        to_email: import.meta.env.VITE_NOTIFICATION_EMAIL,
       };
 
       const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
@@ -94,9 +90,9 @@ const JobInfo = () => {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          service_id: "service_vjfk1wk",
-          template_id: "template_h9qfkd5",
-          user_id: "JZDRWbGQlU7SAhZvm",
+          service_id: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+          template_id: import.meta.env.VITE_EMAILJS_JOB_TEMPLATE_ID,
+          user_id: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
           template_params: templateParams,
         }),
       });

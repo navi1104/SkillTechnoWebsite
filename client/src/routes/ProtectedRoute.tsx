@@ -3,7 +3,7 @@
 import { useAuth } from '../context/AuthContext';
 import { JSX } from 'react';
 
-const ADMIN_EMAIL = "navikms@gmail.com";
+const ADMIN_EMAIL = import.meta.env.VITE_ADMIN_EMAIL;
 
 const ProtectedRoute = ({ children }: { children: JSX.Element }) => {
   const { user, loading } = useAuth();

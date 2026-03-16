@@ -4,15 +4,15 @@ import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import { getStorage } from 'firebase/storage';
 import { getFirestore } from 'firebase/firestore';
 
-// Your Firebase config
+// Firebase config from environment variables
 const firebaseConfig = {
-  apiKey: "AIzaSyDV3mJPk8NVvAXhXx1OgDpjGOzXsU7ykPY",
-  authDomain: "ecommerce-62b72.firebaseapp.com",
-  projectId: "ecommerce-62b72",
-  storageBucket: "ecommerce-62b72.appspot.com",
-  messagingSenderId: "627931671374",
-  appId: "1:627931671374:web:b033f60089bbff48100c1f",
-  measurementId: "G-JMYTY8ZLT6"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
 };
 
 // Initialize Firebase

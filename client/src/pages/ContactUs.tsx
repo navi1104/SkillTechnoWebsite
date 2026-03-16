@@ -24,17 +24,17 @@ const ContactUs: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     // Honeypot check - if filled, it's a bot
     if (formData.honeypot) {
       console.log('Bot detected');
       return;
     }
-    
+
     // Rate limiting - prevent spam submissions
     const now = Date.now();
     const timeSinceLastSubmit = now - lastSubmitTime;
-    
+
     // Prevent submission within 10 seconds of last submission
     if (timeSinceLastSubmit < 10000) {
       setStatus('error');
@@ -45,14 +45,14 @@ const ContactUs: React.FC = () => {
       }, 3000);
       return;
     }
-    
+
     // Check submission count in current session (max 3 per session)
     if (submitCount >= 3) {
       setStatus('error');
       setErrorMessage('Maximum submissions reached. Please refresh the page to submit again.');
       return;
     }
-    
+
     setStatus('loading');
     setErrorMessage('');
 
@@ -64,9 +64,9 @@ const ContactUs: React.FC = () => {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          service_id: 'service_vjfk1wk',
-          template_id: 'template_5ba6667',
-          user_id: 'JZDRWbGQlU7SAhZvm',
+          service_id: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+          template_id: import.meta.env.VITE_EMAILJS_CONTACT_TEMPLATE_ID,
+          user_id: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
           template_params: {
             from_name: formData.name,
             from_email: formData.email,
@@ -78,17 +78,17 @@ const ContactUs: React.FC = () => {
 
       if (response.ok) {
         setStatus('success');
-        setFormData({ 
-          name: '', 
-          email: '', 
+        setFormData({
+          name: '',
+          email: '',
           countryCode: '+91',
-          phone: '', 
+          phone: '',
           message: '',
           honeypot: ''
         });
         setLastSubmitTime(now);
         setSubmitCount(prev => prev + 1);
-        
+
         // Reset success message after 5 seconds
         setTimeout(() => {
           setStatus('idle');
@@ -100,7 +100,7 @@ const ContactUs: React.FC = () => {
     } catch (error) {
       setStatus('error');
       setErrorMessage(error instanceof Error ? error.message : 'Failed to send message. Please try again.');
-      
+
       // Reset error message after 5 seconds
       setTimeout(() => {
         setStatus('idle');
@@ -405,8 +405,8 @@ const ContactUs: React.FC = () => {
                 </div>
               )}
 
-              <button 
-                type="submit" 
+              <button
+                type="submit"
                 className={styles.submitButton}
                 disabled={status === 'loading'}
               >
@@ -437,7 +437,7 @@ const ContactUs: React.FC = () => {
                   <div className={styles.infoContent}>
                     <h4>Address</h4>
                     <p><b>SKILL TECHNO</b><br></br>
-Ground floor, Vikas Plaza, No.37C, Velachery - Tambaram Main Rd, beside Bata showroom, Velachery, Chennai, Tamil Nadu - 600042<br /></p>
+                      Ground floor, Vikas Plaza, No.37C, Velachery - Tambaram Main Rd, beside Bata showroom, Velachery, Chennai, Tamil Nadu - 600042<br /></p>
                   </div>
                 </div>
 
@@ -464,17 +464,17 @@ Ground floor, Vikas Plaza, No.37C, Velachery - Tambaram Main Rd, beside Bata sho
 
               {/* Map */}
               <div className={styles.mapWrapper}>
-  <iframe
-    title="Skill Techno Location"
-    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.9593396457376!2d80.2182498748414!3d12.974452487341182!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5267f490c62d8b%3A0x782d3b9f4cef984f!2sSKILL%20TECHNO!5e0!3m2!1sen!2sin!4v1771551575501!5m2!1sen!2sin"
-    width="100%"
-    height="300"
-    style={{ border: 0, borderRadius: "12px" }}
-    allowFullScreen
-    loading="lazy"
-    referrerPolicy="no-referrer-when-downgrade"
-  ></iframe>
-</div>
+                <iframe
+                  title="Skill Techno Location"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.9593396457376!2d80.2182498748414!3d12.974452487341182!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5267f490c62d8b%3A0x782d3b9f4cef984f!2sSKILL%20TECHNO!5e0!3m2!1sen!2sin!4v1771551575501!5m2!1sen!2sin"
+                  width="100%"
+                  height="300"
+                  style={{ border: 0, borderRadius: "12px" }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
             </div>
           </div>
         </div>
